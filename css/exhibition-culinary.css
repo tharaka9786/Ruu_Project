@@ -1,0 +1,1133 @@
+/* css/exhibition-culinary.css — Traditional Culinary Heritage Exhibition Stylesheet */
+
+:root {
+  --clr-culinary-bg: #0C0A09;
+  --clr-culinary-card-bg: #14110F;
+  --clr-culinary-surface: rgba(250, 247, 242, 0.03);
+  --clr-culinary-border: rgba(217, 119, 6, 0.2);
+  --clr-culinary-border-subtle: rgba(250, 247, 242, 0.08);
+  --clr-culinary-terracotta: #C05621;
+  --clr-culinary-clay-deep: #7C2D12;
+  --clr-culinary-amber: #D97706;
+  --clr-culinary-gold: #BCB70C;
+  --clr-culinary-cream: #FAF7F2;
+  --clr-culinary-muted: rgba(250, 247, 242, 0.65);
+  --clr-culinary-white: #FFFFFF;
+}
+
+/* ─── 0. NAVBAR OVERRIDE (Visible on Initial Load) ────────────── */
+.navbar {
+  background-color: rgba(12, 10, 9, 0.96) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.22);
+}
+
+/* ─── 1. HERO SECTION (Split Layout based on sample.jpg) ───────── */
+.culinary-hero {
+  background-color: var(--clr-culinary-bg);
+  min-height: 94vh;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  padding-top: 96px;
+}
+
+.culinary-hero::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: -8%;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(192, 86, 33, 0.25) 0%, rgba(124, 45, 18, 0.12) 45%, transparent 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.culinary-hero__inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.culinary-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.culinary-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--clr-culinary-amber);
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-sm, 2px);
+  align-self: flex-start;
+}
+
+.culinary-hero__badge::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--clr-culinary-amber);
+  box-shadow: 0 0 10px var(--clr-culinary-amber);
+}
+
+.culinary-hero__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2.8rem, 5.2vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--clr-culinary-cream);
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.culinary-hero__subtitle {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--clr-culinary-amber);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.culinary-hero__desc {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--clr-culinary-muted);
+  max-width: 680px;
+  margin: 0.5rem 0 0.5rem;
+}
+
+.culinary-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.btn-culinary-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--clr-culinary-terracotta);
+  color: var(--clr-culinary-cream);
+  padding: 1.05rem 2.2rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border-radius: var(--radius-sm, 2px);
+  border: 1px solid var(--clr-culinary-terracotta);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.btn-culinary-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 236, 195, 0.3), transparent);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.btn-culinary-primary:hover {
+  background-color: #120A05;
+  color: var(--clr-culinary-amber);
+  border-color: var(--clr-culinary-amber);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(192, 86, 33, 0.4), inset 0 0 10px rgba(217, 119, 6, 0.15);
+}
+
+.btn-culinary-primary:hover::before {
+  left: 100%;
+}
+
+.btn-culinary-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--clr-culinary-cream);
+  padding: 1.05rem 2rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border-radius: var(--radius-sm, 2px);
+  border: 1px solid var(--clr-culinary-border);
+  transition: all 0.3s ease;
+}
+
+.btn-culinary-secondary:hover {
+  background: rgba(217, 119, 6, 0.1);
+  border-color: var(--clr-culinary-amber);
+  color: var(--clr-culinary-amber);
+  transform: translateY(-2px);
+}
+
+/* Hero Right Visual */
+.culinary-hero__visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.culinary-hero__frame {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-sm, 2px);
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(192, 86, 33, 0.2);
+  border: 1px solid var(--clr-culinary-border);
+}
+
+.culinary-hero__frame img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culinary-hero__frame:hover img {
+  transform: scale(1.03);
+}
+
+.culinary-hero__caption-badge {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  background: rgba(12, 10, 9, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-sm, 2px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.culinary-hero__caption-tag {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--clr-culinary-amber);
+}
+
+.culinary-hero__caption-meta {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  color: var(--clr-culinary-muted);
+}
+
+/* ─── 2. TECHNICAL SPECIFICATIONS RIBBON BAR ──────────────────── */
+.culinary-ribbon {
+  background-color: #120F0D;
+  border-top: 1px solid var(--clr-culinary-border);
+  border-bottom: 1px solid var(--clr-culinary-border);
+  padding: 2.25rem 2rem;
+  position: relative;
+  z-index: 3;
+}
+
+.culinary-ribbon__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2rem;
+}
+
+.culinary-ribbon__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-left: 1px solid rgba(217, 119, 6, 0.25);
+  padding-left: 1.25rem;
+}
+
+.culinary-ribbon__num {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--clr-culinary-amber);
+  letter-spacing: 2px;
+}
+
+.culinary-ribbon__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--clr-culinary-cream);
+  margin: 0;
+}
+
+.culinary-ribbon__detail {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  color: var(--clr-culinary-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ─── 3. VISUAL AESTHETIC SPLIT SECTION (sample.jpg layout) ───── */
+.culinary-stories {
+  background-color: var(--clr-culinary-bg);
+  padding: 7rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.culinary-stories__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 4.5rem;
+  align-items: flex-start;
+}
+
+.culinary-stories__text {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.culinary-section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--clr-culinary-amber);
+}
+
+.culinary-section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--clr-culinary-amber);
+}
+
+.culinary-stories__heading {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+  font-weight: 400;
+  color: var(--clr-culinary-cream);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.culinary-stories__p {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--clr-culinary-muted);
+  margin: 0;
+}
+
+.culinary-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.culinary-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--clr-culinary-cream);
+}
+
+.culinary-checklist__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(217, 119, 6, 0.15);
+  border: 1px solid var(--clr-culinary-amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-culinary-amber);
+  font-size: 0.65rem;
+  margin-top: 2px;
+}
+
+/* Staggered Vertical Studies Column */
+.culinary-stories__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.culinary-study-card {
+  background: var(--clr-culinary-card-bg);
+  border: 1px solid var(--clr-culinary-border-subtle);
+  border-radius: var(--radius-sm, 2px);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.culinary-study-card:hover {
+  border-color: var(--clr-culinary-amber);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(192, 86, 33, 0.15);
+}
+
+.culinary-study-card__img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 480px;
+}
+
+.culinary-study-card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culinary-study-card:hover .culinary-study-card__img-wrap img {
+  transform: scale(1.04);
+}
+
+.culinary-study-card__info {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #14110F;
+  border-top: 1px solid var(--clr-culinary-border-subtle);
+}
+
+.culinary-study-card__meta h4 {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--clr-culinary-cream);
+  margin: 0 0 0.35rem;
+}
+
+.culinary-study-card__meta p {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.76rem;
+  color: var(--clr-culinary-amber);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.culinary-study-card__zoom-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  color: var(--clr-culinary-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* ─── 4. THREE THEMATIC COLLECTIONS CARDS ────────────────────── */
+.culinary-series-section {
+  background-color: #100D0B;
+  padding: 7rem 2rem;
+  border-top: 1px solid var(--clr-culinary-border-subtle);
+  border-bottom: 1px solid var(--clr-culinary-border-subtle);
+}
+
+.culinary-series-section__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.culinary-series-section__header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.culinary-series-section__header h2 {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2.5rem, 4.2vw, 3.8rem);
+  font-weight: 400;
+  color: var(--clr-culinary-cream);
+  margin: 0;
+}
+
+.culinary-series-section__header p {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  color: var(--clr-culinary-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.culinary-series-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.25rem;
+}
+
+.culinary-series-card {
+  background: var(--clr-culinary-card-bg);
+  border: 1px solid var(--clr-culinary-border-subtle);
+  border-radius: var(--radius-sm, 2px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.culinary-series-card:hover {
+  border-color: var(--clr-culinary-amber);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(192, 86, 33, 0.15);
+}
+
+.culinary-series-card__media {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+}
+
+.culinary-series-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culinary-series-card:hover .culinary-series-card__media img {
+  transform: scale(1.06);
+}
+
+.culinary-series-card__tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(12, 10, 9, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  color: var(--clr-culinary-amber);
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm, 2px);
+}
+
+.culinary-series-card__body {
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 1.25rem;
+  background: #14110F;
+}
+
+.culinary-series-card__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--clr-culinary-cream);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.culinary-series-card__desc {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.88rem;
+  color: var(--clr-culinary-muted);
+  line-height: 1.75;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.culinary-series-card__footer {
+  border-top: 1px solid var(--clr-culinary-border-subtle);
+  padding-top: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  color: var(--clr-culinary-amber);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ─── 5. FULL MUSEUM EXHIBITION GALLERY (10 Plates) ────────────── */
+.culinary-gallery-section {
+  background-color: var(--clr-culinary-bg);
+  padding: 7rem 2rem;
+  position: relative;
+}
+
+.culinary-gallery-section__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.culinary-gallery-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--clr-culinary-border-subtle);
+}
+
+.culinary-gallery-section__title h2 {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2.4rem, 3.8vw, 3.5rem);
+  font-weight: 400;
+  color: var(--clr-culinary-cream);
+  margin: 0.5rem 0 0;
+}
+
+.culinary-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+}
+
+.culinary-plate {
+  position: relative;
+  border-radius: var(--radius-sm, 2px);
+  overflow: hidden;
+  background: var(--clr-culinary-card-bg);
+  border: 1px solid var(--clr-culinary-border-subtle);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.culinary-plate:hover {
+  border-color: var(--clr-culinary-amber);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(192, 86, 33, 0.2);
+}
+
+/* Staggered dynamic spans for museum visual rhythm */
+.culinary-plate--span-6 { grid-column: span 6; }
+.culinary-plate--span-4 { grid-column: span 4; }
+.culinary-plate--span-8 { grid-column: span 8; }
+.culinary-plate--span-12 { grid-column: span 12; }
+
+.culinary-plate__img-box {
+  position: relative;
+  overflow: hidden;
+  height: 420px;
+}
+
+.culinary-plate--span-8 .culinary-plate__img-box,
+.culinary-plate--span-12 .culinary-plate__img-box {
+  height: 520px;
+}
+
+.culinary-plate__img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culinary-plate:hover .culinary-plate__img-box img {
+  transform: scale(1.05);
+}
+
+.culinary-plate__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 9, 0.1) 0%, rgba(12, 10, 9, 0.85) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.75rem;
+  opacity: 0.95;
+  transition: opacity 0.3s;
+}
+
+.culinary-plate__badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.culinary-plate__num {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--clr-culinary-amber);
+  letter-spacing: 2px;
+}
+
+.culinary-plate__series-tag {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.68rem;
+  color: var(--clr-culinary-cream);
+  background: rgba(217, 119, 6, 0.2);
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm, 2px);
+  text-transform: uppercase;
+}
+
+.culinary-plate__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--clr-culinary-cream);
+  margin: 0 0 0.4rem;
+}
+
+.culinary-plate__specs {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  color: var(--clr-culinary-muted);
+  margin: 0;
+}
+
+/* ─── 6. CRAFTSMANSHIP & CULINARY SCIENCE PILLARS ─────────────── */
+.culinary-pillars-section {
+  background-color: #120F0D;
+  padding: 7rem 2rem;
+  border-top: 1px solid var(--clr-culinary-border-subtle);
+}
+
+.culinary-pillars-section__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.culinary-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.culinary-pillar-card {
+  background: rgba(250, 247, 242, 0.02);
+  border: 1px solid var(--clr-culinary-border-subtle);
+  border-radius: var(--radius-sm, 2px);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: all 0.35s ease;
+}
+
+.culinary-pillar-card:hover {
+  background: rgba(217, 119, 6, 0.04);
+  border-color: var(--clr-culinary-amber);
+  transform: translateY(-4px);
+}
+
+.culinary-pillar-card__icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm, 2px);
+  background: rgba(217, 119, 6, 0.12);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-culinary-amber);
+}
+
+.culinary-pillar-card__num {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--clr-culinary-amber);
+  letter-spacing: 2px;
+}
+
+.culinary-pillar-card__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--clr-culinary-cream);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.culinary-pillar-card__desc {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  color: var(--clr-culinary-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ─── 7. CURATORIAL QUOTE BLOCK ──────────────────────────────── */
+.culinary-quote-section {
+  background-color: var(--clr-culinary-bg);
+  padding: 8rem 2rem;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+.culinary-quote-section::before {
+  content: '“';
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 20rem;
+  color: rgba(217, 119, 6, 0.05);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.culinary-quote-section__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.culinary-quote-text {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--clr-culinary-cream);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.culinary-quote-author {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clr-culinary-amber);
+}
+
+.culinary-quote-role {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  color: var(--clr-culinary-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ─── 8. GALLERY STANDARDS & CTA BAR ─────────────────────────── */
+.culinary-cta-bar {
+  background: linear-gradient(180deg, #120F0D 0%, #0C0A09 100%);
+  border-top: 1px solid var(--clr-culinary-border);
+  padding: 6.5rem 2rem;
+  position: relative;
+}
+
+.culinary-cta-bar__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.culinary-cta-bar__text h3 {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  color: var(--clr-culinary-cream);
+  margin: 0 0 1.25rem;
+}
+
+.culinary-cta-bar__text p {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  color: var(--clr-culinary-muted);
+  line-height: 1.85;
+  margin: 0;
+}
+
+.culinary-cta-bar__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* KINETIC INVERSION HOVER: Does NOT turn solid white! */
+.btn-culinary-cta-terracotta {
+  position: relative;
+  display: block;
+  background-color: var(--clr-culinary-terracotta);
+  color: var(--clr-culinary-cream);
+  padding: 1.2rem 2.2rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-align: center;
+  border-radius: var(--radius-sm, 2px);
+  border: 1px solid var(--clr-culinary-terracotta);
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.btn-culinary-cta-terracotta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 236, 195, 0.3), transparent);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.btn-culinary-cta-terracotta:hover {
+  background-color: #120A05;
+  color: var(--clr-culinary-amber);
+  border-color: var(--clr-culinary-amber);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(192, 86, 33, 0.45), inset 0 0 12px rgba(217, 119, 6, 0.2);
+}
+
+.btn-culinary-cta-terracotta:hover::before {
+  left: 100%;
+}
+
+.btn-culinary-cta-outline {
+  display: block;
+  background: transparent;
+  border: 1px solid rgba(250, 247, 242, 0.25);
+  color: var(--clr-culinary-cream);
+  padding: 1.2rem 2.2rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-align: center;
+  border-radius: var(--radius-sm, 2px);
+  transition: all 0.3s ease;
+}
+
+.btn-culinary-cta-outline:hover {
+  border-color: var(--clr-culinary-amber);
+  color: var(--clr-culinary-amber);
+  background: rgba(217, 119, 6, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ─── 9. FULL-SCREEN LIGHTBOX MODAL ───────────────────────────── */
+.culinary-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(12, 10, 9, 0.97);
+  backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.culinary-lightbox.active {
+  display: flex;
+  opacity: 1;
+}
+
+.culinary-lightbox__close {
+  position: absolute;
+  top: 2rem;
+  right: 2.5rem;
+  background: transparent;
+  border: none;
+  color: var(--clr-culinary-cream);
+  font-size: 2.5rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.5rem;
+  transition: color 0.2s, transform 0.2s;
+  z-index: 10;
+}
+
+.culinary-lightbox__close:hover {
+  color: var(--clr-culinary-amber);
+  transform: rotate(90deg);
+}
+
+.culinary-lightbox__content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.culinary-lightbox__img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm, 2px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(217, 119, 6, 0.2);
+  border: 1px solid var(--clr-culinary-border);
+}
+
+.culinary-lightbox__caption {
+  margin-top: 1.25rem;
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--clr-culinary-cream);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ─── 10. RESPONSIVE BREAKPOINTS ──────────────────────────────── */
+@media (max-width: 1200px) {
+  .culinary-ribbon__inner {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .culinary-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .culinary-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .culinary-hero__frame img {
+    height: 420px;
+  }
+  .culinary-stories__inner {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .culinary-stories__text {
+    position: static;
+  }
+  .culinary-series-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .culinary-cta-bar__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .culinary-plate--span-6,
+  .culinary-plate--span-4,
+  .culinary-plate--span-8,
+  .culinary-plate--span-12 {
+    grid-column: span 12;
+  }
+  .culinary-plate__img-box,
+  .culinary-plate--span-8 .culinary-plate__img-box,
+  .culinary-plate--span-12 .culinary-plate__img-box {
+    height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .culinary-ribbon__inner {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .culinary-ribbon__item {
+    border-left: none;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+    padding-left: 0;
+    padding-bottom: 1rem;
+  }
+  .culinary-ribbon__item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .culinary-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .culinary-hero__actions {
+    flex-direction: column;
+  }
+  .culinary-study-card__img-wrap {
+    height: 360px;
+  }
+}

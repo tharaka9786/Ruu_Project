@@ -1,0 +1,101 @@
+/* css/services-cards.css */
+.service-card {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  text-align: left;
+}
+
+.service-card__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.service-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 10, 10, 0.65);
+}
+
+.service-card__content {
+  position: relative;
+  z-index: 10;
+  max-width: 700px;
+  padding: var(--space-2xl);
+}
+
+.service-card__title {
+  font-family: var(--ff-heading);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--clr-cream);
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+}
+
+.service-card__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.service-card__title-link:hover {
+  color: var(--clr-gold);
+}
+
+.service-card__description {
+  font-family: var(--ff-body);
+  font-size: 0.95rem;
+  color: rgba(255, 236, 195, 0.8);
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+
+.service-card__cta {
+  display: inline-block;
+  padding: 0.9rem 2.5rem;
+  border: 1px solid var(--clr-gold);
+  background: transparent;
+  color: var(--clr-cream);
+  font-family: var(--ff-body);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  transition: all 0.4s;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.service-card__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--clr-gold);
+  transform: translateX(-101%);
+  transition: transform 0.4s;
+  z-index: -1;
+}
+
+.service-card__cta:hover::before {
+  transform: translateX(0);
+}
+
+.service-card__cta:hover {
+  color: var(--clr-black);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(188, 183, 12, 0.3);
+}
+
+.service-card__cta span {
+  position: relative;
+  z-index: 1;
+}

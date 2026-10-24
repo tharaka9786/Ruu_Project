@@ -1,0 +1,86 @@
+/* css/exhibition.css */
+.exhibition {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.exhibition__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.exhibition__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(9, 10, 10, 0.85) 0%, rgba(9, 10, 10, 0.3) 40%, rgba(9, 10, 10, 0.1) 100%);
+}
+
+.exhibition__content {
+  position: relative;
+  z-index: 10;
+  padding: var(--space-2xl) var(--space-2xl) var(--space-2xl);
+  max-width: 650px;
+}
+
+.exhibition__label {
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--clr-gold);
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+}
+
+.exhibition__title {
+  font-family: var(--ff-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: var(--clr-cream);
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+  line-height: 1.15;
+}
+
+.exhibition__description {
+  font-family: var(--ff-body);
+  font-size: 0.95rem;
+  color: rgba(255, 236, 195, 0.85);
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+  max-width: 500px;
+}
+
+.exhibition__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--clr-cream);
+  font-family: var(--ff-body);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 236, 195, 0.3);
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.exhibition__cta:hover {
+  color: var(--clr-gold);
+  border-bottom-color: var(--clr-gold);
+  gap: 0.8rem;
+}
+
+.exhibition__cta .arrow {
+  transition: transform 0.3s;
+}
+
+.exhibition__cta:hover .arrow {
+  transform: translateX(4px);
+}

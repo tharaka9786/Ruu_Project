@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Build and environment files
+dist/
+.env
+.env.local
+.cache/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Large raw camera/working asset directories (production web assets are located in assets/)
+hiro page style/
+Portfolio web/
+Thewatta Charch end/
+Traditional Culinary Heritage/
+Store end/
+about us/
+blog page/
+stroboscopic moment/
+Contact Us/
+*.CR2
+*.tif
+*.tiff

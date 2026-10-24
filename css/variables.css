@@ -1,0 +1,50 @@
+/* css/variables.css */
+:root {
+  /* Colors */
+  --clr-indigo: #09006C;
+  --clr-teal: #007A98;
+  --clr-gold: #BCB70C;
+  --clr-cream: #FFECC3;
+  --clr-black: #090A0A;
+
+  /* Fonts */
+  --ff-heading: 'Cormorant Garamond', serif;
+  --ff-body: 'Inter', sans-serif;
+
+  /* Font sizes */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 2rem;
+  --fs-4xl: 3rem;
+  --fs-hero: clamp(3rem, 8vw, 6rem);
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.35s ease;
+  --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Border radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Layout */
+  --container-max: 1200px;
+
+  /* Z-index scale */
+  --z-overlay: 100;
+  --z-hero-content: 500;
+  --z-nav: 1000;
+}

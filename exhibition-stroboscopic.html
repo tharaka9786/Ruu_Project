@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stroboscopic Motion — Ruu Arts | High-Speed Multi-Flash Exhibition</title>
+  <meta name="description" content="Explore Stroboscopic Motion by Janaka Chathuranga — an exhibition capturing the poetry of high-speed multi-flash photography, kinetic science, and optical physics.">
+  <meta name="keywords" content="Stroboscopic Motion, High Speed Photography, Multi-Flash Photography, Janaka Chathuranga, Ruu Arts, Kinetic Art, Optical Physics, Sri Lanka Art Exhibition">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/exhibition-stroboscopic.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <!-- ── NAVIGATION BAR ────────────────────────────────────── -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="navbar__logo" aria-label="Ruu Arts Home">
+      <img src="logo.png" alt="Ruu Arts Logo" width="120" height="40">
+    </a>
+    <nav aria-label="Main Navigation">
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="about.html">About Me</a></li>
+        <li class="dropdown">
+          <a href="portfolio.html">Portfolio</a>
+          <ul class="dropdown-menu">
+            <li><a href="portfolio.html#photography">Photography</a></li>
+            <li><a href="portfolio.html#videography">Videography</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="services.html#photography">Photography</a></li>
+            <li><a href="services.html#videography">Videography</a></li>
+            <li><a href="services.html#editing">Editing</a></li>
+          </ul>
+        </li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ── MOBILE NAVIGATION OVERLAY ─────────────────────────── -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <a href="about.html">About Me</a>
+    <div class="mobile-dropdown">
+      <a href="portfolio.html">Portfolio</a>
+      <div class="mobile-dropdown-menu">
+        <a href="portfolio.html#photography">Photography</a>
+        <a href="portfolio.html#videography">Videography</a>
+      </div>
+    </div>
+    <div class="mobile-dropdown">
+      <a href="services.html">Services</a>
+      <div class="mobile-dropdown-menu">
+        <a href="services.html#photography">Photography</a>
+        <a href="services.html#videography">Videography</a>
+        <a href="services.html#editing">Editing</a>
+      </div>
+    </div>
+    <a href="blog.html">Blog</a>
+    <a href="store.html">Store</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <main>
+    <!-- ── 1. HERO SECTION (Split Editorial Layout inspired by sample.jpg) ─ -->
+    <section class="strobe-hero" aria-label="Stroboscopic Motion Hero">
+      <div class="strobe-hero__inner">
+        <!-- Left Content -->
+        <div class="strobe-hero__content" data-reveal>
+          <span class="strobe-hero__eyebrow">Optical Physics &bull; Kinetic Fine Art</span>
+          <h1 class="strobe-hero__title">Stroboscopic Motion</h1>
+          <p class="strobe-hero__subtitle">Capturing the Poetry of High-Speed Multi-Flash Photography</p>
+          <p class="strobe-hero__desc">
+            The Stroboscopic Motion exhibition presents a visionary fusion of high-speed optical physics, movement science, and fine art photography. Designed to explore the unseen dynamics of rapid physical action, this project translates split-second kinetic energy into rhythmic visual art. Human vision naturally perceives movement as a continuous flow, masking the micro-moments that form the foundation of motion. By overlaying sequential flash pulses onto a single optical exposure, this exhibition breaks time into structured geometric layers, unveiling an intimate and poetic rhythm of form, balance, and kinetic force that remains invisible to the naked eye.
+          </p>
+          <div class="strobe-hero__actions">
+            <a href="#strobe-gallery" class="btn-strobe-primary">
+              <span>Explore Gallery &amp; Series</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+            </a>
+            <a href="#technical-execution" class="btn-strobe-secondary">
+              <span>Technical Execution</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+
+          <div class="strobe-hero__meta-strip">
+            <span class="strobe-hero__meta-item">Flash Frequency: <strong>10Hz – 100Hz</strong></span>
+            <span class="strobe-hero__meta-item">Pulse Duration: <strong>1/2s – 1/5s</strong></span>
+            <span class="strobe-hero__meta-item">Medium: <strong>Archival Metallic Pigment</strong></span>
+          </div>
+        </div>
+
+        <!-- Right Visual (Seamless Directional Fade) -->
+        <div class="strobe-hero__visual">
+          <img
+            src="assets/images/exhibitions/stroboscopic/hero-cover.jpg"
+            alt="Stroboscopic Motion — High-Speed Multi-Flash Study by Janaka Chathuranga"
+            class="strobe-hero__img"
+            loading="eager"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2. TECHNICAL SPECS RIBBON BAR (inspired by sample.jpg) ─── -->
+    <section class="strobe-ribbon-bar" aria-label="Technical Specifications Ribbon">
+      <div class="strobe-ribbon-bar__inner">
+        <div class="strobe-ribbon-item">
+          <div class="strobe-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <span class="strobe-ribbon-item__val">10Hz – 100Hz</span>
+          <span class="strobe-ribbon-item__label">Flash Frequency</span>
+        </div>
+
+        <div class="strobe-ribbon-item">
+          <div class="strobe-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          </div>
+          <span class="strobe-ribbon-item__val">1/2s – 1/5s</span>
+          <span class="strobe-ribbon-item__label">Pulse Duration</span>
+        </div>
+
+        <div class="strobe-ribbon-item">
+          <div class="strobe-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <span class="strobe-ribbon-item__val">0.2s – 0.5s</span>
+          <span class="strobe-ribbon-item__label">Base Exposure</span>
+        </div>
+
+        <div class="strobe-ribbon-item">
+          <div class="strobe-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <span class="strobe-ribbon-item__val">Opto-Isolated</span>
+          <span class="strobe-ribbon-item__label">Laser Gate Trigger</span>
+        </div>
+
+        <div class="strobe-ribbon-item">
+          <div class="strobe-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <span class="strobe-ribbon-item__val">Acoustic &mu;s</span>
+          <span class="strobe-ribbon-item__label">Sound Sensors</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. TECHNICAL EXECUTION SECTION (inspired by sample.jpg) ─── -->
+    <section class="strobe-tech-section" id="technical-execution" aria-label="Technical Execution and Precision Engineering">
+      <div class="strobe-tech__inner">
+        <!-- Left Story Text -->
+        <div class="strobe-tech__left" data-reveal>
+          <span class="strobe-tech__eyebrow">Optical Physics &bull; Studio Engineering</span>
+          <h2 class="strobe-tech__title">Technical Execution &amp; Precision Engineering</h2>
+          <p class="strobe-tech__desc">
+            Executing high-speed stroboscopic photography demands absolute technical accuracy and precise synchronization. The images in this gallery are captured using specialized high-sync speed strobes operating at flash frequencies ranging from 10Hz to 100Hz, delivering between 10 to 100 flashes per second.
+          </p>
+          <p class="strobe-tech__desc">
+            To freeze ultra-fast motion with absolute sharpness, flash pulse durations are restricted to between 1/2 and 1/5 of a second. Utilizing extended base exposures of 0.2 to 0.5 seconds, combined with opto-isolated laser gates and acoustic sound sensors, every phase of movement is triggered with microsecond accuracy within a fully controlled darkroom studio environment.
+          </p>
+          <a href="#strobe-series" class="strobe-tech__link">
+            <span>Explore The Three Series Collections</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Right 3-Photo Vertical Gallery (matching sample.jpg 3-column photo grid) -->
+        <div class="strobe-tech__gallery-grid" data-reveal>
+          <div class="strobe-tech__card" onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00574.jpg', 'Study I: Kinetic Acceleration & Multi-Flash Torque Tracking')">
+            <img src="assets/images/exhibitions/stroboscopic/dsc00574.jpg" alt="Stroboscopic High-Speed Motion Study 1" loading="lazy">
+            <span class="strobe-tech__card-tag">Torque Tracking &bull; 40Hz</span>
+          </div>
+
+          <div class="strobe-tech__card" onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00588.jpg', 'Study II: Microsecond Impact Trajectory & Geometric Form')">
+            <img src="assets/images/exhibitions/stroboscopic/dsc00588.jpg" alt="Stroboscopic High-Speed Motion Study 2" loading="lazy">
+            <span class="strobe-tech__card-tag">Impact Vector &bull; 60Hz</span>
+          </div>
+
+          <div class="strobe-tech__card" onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00589.jpg', 'Study III: Recoil Dynamics & Sequential Layering')">
+            <img src="assets/images/exhibitions/stroboscopic/dsc00589.jpg" alt="Stroboscopic High-Speed Motion Study 3" loading="lazy">
+            <span class="strobe-tech__card-tag">Recoil Sequence &bull; 80Hz</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. KEY COLLECTIONS & VISUAL NARRATIVES (inspired by sample.jpg) ─ -->
+    <section class="strobe-series-section" id="strobe-series" aria-label="Key Collections & Visual Narratives">
+      <div class="strobe-series__inner">
+        <div class="strobe-series__header" data-reveal>
+          <span class="strobe-series__eyebrow">Key Collections</span>
+          <h2 class="strobe-series__title">Three Visual Narratives of Kinetic Force</h2>
+          <p class="strobe-series__desc">
+            The exhibition features three distinct technical series, each isolating a unique manifestation of rapid momentum, acoustic synchronization, and mathematical color geometry.
+          </p>
+        </div>
+
+        <div class="strobe-series-grid">
+          <!-- Series Card 1 -->
+          <article class="series-feature-card" data-reveal>
+            <div class="series-feature-card__img-wrap" onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00618.jpg', 'Series 01: The Martial Sequence — Explosive Strike & Kinetic Momentum')">
+              <span class="series-feature-card__badge">Series 01</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00618.jpg" alt="The Martial Sequence Karate Strike Stroboscopic Photography" loading="lazy">
+            </div>
+            <div class="series-feature-card__body">
+              <h3 class="series-feature-card__title">The Martial Sequence</h3>
+              <p class="series-feature-card__text">
+                Focuses on the explosive power of karate strikes and martial arts forms, capturing muscle contractions, balance shifts, and kinetic momentum across a deep dark canvas.
+              </p>
+              <div class="series-feature-card__specs">
+                <span class="series-spec-pill">Laser-Gated</span>
+                <span class="series-spec-pill">50Hz Flash</span>
+                <span class="series-spec-pill">Muscle Dynamics</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Series Card 2 -->
+          <article class="series-feature-card" data-reveal>
+            <div class="series-feature-card__img-wrap" onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00642.jpg', 'Series 02: Liquid Dynamics & Particle Motion — Acoustic Splash Impact')">
+              <span class="series-feature-card__badge">Series 02</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00642.jpg" alt="Liquid Dynamics and Particle Motion Stroboscopic Study" loading="lazy">
+            </div>
+            <div class="series-feature-card__body">
+              <h3 class="series-feature-card__title">Liquid Dynamics &amp; Particle Motion</h3>
+              <p class="series-feature-card__text">
+                Explores high-velocity fluid impacts, using acoustic sensors to freeze splashes and droplets at ultra-short exposures while preserving crystal-clear reflections.
+              </p>
+              <div class="series-feature-card__specs">
+                <span class="series-spec-pill">Acoustic Trigger</span>
+                <span class="series-spec-pill">100Hz Pulses</span>
+                <span class="series-spec-pill">Fluid Velocity</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Series Card 3 -->
+          <article class="series-feature-card" data-reveal>
+            <div class="series-feature-card__img-wrap" onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00651.jpg', 'Series 03: Abstract Motion Geometry — Gel Modifiers & Chromatic Trails')">
+              <span class="series-feature-card__badge">Series 03</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00651.jpg" alt="Abstract Motion Geometry Gel Modifiers Color Trails" loading="lazy">
+            </div>
+            <div class="series-feature-card__body">
+              <h3 class="series-feature-card__title">Abstract Motion Geometry</h3>
+              <p class="series-feature-card__text">
+                Incorporates custom gel color modifiers and variable strobe frequencies to transform physical gear and human form into glowing, multi-colored trails of mathematical precision.
+              </p>
+              <div class="series-feature-card__specs">
+                <span class="series-spec-pill">Gel Modifiers</span>
+                <span class="series-spec-pill">Variable Sync</span>
+                <span class="series-spec-pill">Spectral Trails</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. FULL 10-PLATE MUSEUM EXHIBITION GALLERY ─────────────── -->
+    <section class="strobe-gallery-section" id="strobe-gallery" aria-label="Complete Exhibition Gallery">
+      <div class="strobe-gallery__inner">
+        <div class="strobe-gallery__header" data-reveal>
+          <div>
+            <span class="strobe-hero__eyebrow" style="margin-bottom: 0.5rem;">Exhibition Catalog</span>
+            <h2 class="strobe-gallery__title">The Stroboscopic Master Plates</h2>
+          </div>
+          <span class="strobe-gallery__count">10 Archival Plates &bull; Full Series</span>
+        </div>
+
+        <div class="strobe-plates-grid">
+          <!-- Plate 1 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00567-enhanced.jpg', 'Plate I: Kinetic Resonance & Symmetrical Flash Sequence')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 01</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00567-enhanced.jpg" alt="Plate I Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Kinetic Resonance</h4>
+              <span class="strobe-plate-card__meta">60Hz Flash &bull; 1/3s Pulse &bull; Opto-Isolated Gate</span>
+            </div>
+          </article>
+
+          <!-- Plate 2 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00574.jpg', 'Plate II: Trajectory Arc & Angular Momentum')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 02</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00574.jpg" alt="Plate II Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Trajectory Arc</h4>
+              <span class="strobe-plate-card__meta">40Hz Flash &bull; 1/4s Pulse &bull; Base Exp 0.3s</span>
+            </div>
+          </article>
+
+          <!-- Plate 3 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00588.jpg', 'Plate III: Micro-Torque Vector & Linear Deceleration')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 03</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00588.jpg" alt="Plate III Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Micro-Torque Vector</h4>
+              <span class="strobe-plate-card__meta">50Hz Flash &bull; 1/5s Pulse &bull; Acoustic Sensor</span>
+            </div>
+          </article>
+
+          <!-- Plate 4 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00589.jpg', 'Plate IV: Kinetic Impact & Recoil Decomposition')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 04</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00589.jpg" alt="Plate IV Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Impact Decomposition</h4>
+              <span class="strobe-plate-card__meta">70Hz Flash &bull; 1/4s Pulse &bull; High-Sync Strobe</span>
+            </div>
+          </article>
+
+          <!-- Plate 5 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00618.jpg', 'Plate V: Explosive Strike Mechanics & Muscle Contraction')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 05</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00618.jpg" alt="Plate V Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">The Martial Strike</h4>
+              <span class="strobe-plate-card__meta">80Hz Flash &bull; 1/3s Pulse &bull; Opto Laser Barrier</span>
+            </div>
+          </article>
+
+          <!-- Plate 6 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00636.jpg', 'Plate VI: Rotational Velocity & Balance Axis')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 06</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00636.jpg" alt="Plate VI Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Rotational Momentum</h4>
+              <span class="strobe-plate-card__meta">50Hz Flash &bull; 1/4s Pulse &bull; Multi-Strobe Array</span>
+            </div>
+          </article>
+
+          <!-- Plate 7 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00642.jpg', 'Plate VII: Liquid Impact & High-Velocity Particle Dispersion')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 07</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00642.jpg" alt="Plate VII Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Particle Dispersion</h4>
+              <span class="strobe-plate-card__meta">100Hz Flash &bull; 1/5s Pulse &bull; Acoustic Trigger</span>
+            </div>
+          </article>
+
+          <!-- Plate 8 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00644.jpg', 'Plate VIII: Splash Geometry & Surface Tension Dissolution')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 08</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00644.jpg" alt="Plate VIII Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Surface Tension Echo</h4>
+              <span class="strobe-plate-card__meta">90Hz Flash &bull; 1/5s Pulse &bull; Crystal Reflection</span>
+            </div>
+          </article>
+
+          <!-- Plate 9 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00651.jpg', 'Plate IX: Amber Gel Modifier & Spectral Wave Decay')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 09</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00651.jpg" alt="Plate IX Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Spectral Waveform</h4>
+              <span class="strobe-plate-card__meta">60Hz Flash &bull; Amber Gel Modifier &bull; Base Exp 0.4s</span>
+            </div>
+          </article>
+
+          <!-- Plate 10 -->
+          <article class="strobe-plate-card" data-reveal onclick="openLightbox('assets/images/exhibitions/stroboscopic/dsc00667.jpg', 'Plate X: Violet Geometric Trails & Mathematical Phase Flow')">
+            <div class="strobe-plate-card__frame">
+              <span class="strobe-plate-card__number">Plate 10</span>
+              <img src="assets/images/exhibitions/stroboscopic/dsc00667.jpg" alt="Plate X Stroboscopic Motion Study" loading="lazy">
+            </div>
+            <div class="strobe-plate-card__footer">
+              <h4 class="strobe-plate-card__title">Phase Flow Geometry</h4>
+              <span class="strobe-plate-card__meta">50Hz Flash &bull; Magenta Gel Modifier &bull; Micro Sync</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6. TECHNICAL HARDWARE PILLARS (inspired by sample.jpg) ─── -->
+    <section class="strobe-pillars-section" aria-label="Technical Hardware Pillars">
+      <div class="strobe-pillars__inner">
+        <div class="strobe-pillars__header" data-reveal>
+          <span class="strobe-pillars__eyebrow">Studio Infrastructure</span>
+          <h2 class="strobe-pillars__title">Four Pillars of High-Speed Capture</h2>
+        </div>
+
+        <div class="strobe-pillars__grid">
+          <div class="strobe-pillar-card" data-reveal>
+            <div class="strobe-pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 class="strobe-pillar-card__title">High-Sync Strobes</h3>
+            <p class="strobe-pillar-card__desc">
+              Operating at frequencies from 10Hz to 100Hz, discharging up to 100 repeatable bursts per second with consistent color temperature.
+            </p>
+          </div>
+
+          <div class="strobe-pillar-card" data-reveal>
+            <div class="strobe-pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 class="strobe-pillar-card__title">Opto-Isolated Gates</h3>
+            <p class="strobe-pillar-card__desc">
+              Sub-millisecond infrared laser triggers detecting precise body passage and weapon strikes without mechanical delay.
+            </p>
+          </div>
+
+          <div class="strobe-pillar-card" data-reveal>
+            <div class="strobe-pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </div>
+            <h3 class="strobe-pillar-card__title">Acoustic Sound Sensors</h3>
+            <p class="strobe-pillar-card__desc">
+              Piezoelectric acoustic transducers firing on impact pressure waves to freeze fluid droplets and particle splashes.
+            </p>
+          </div>
+
+          <div class="strobe-pillar-card" data-reveal>
+            <div class="strobe-pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3 class="strobe-pillar-card__title">Darkroom Precision</h3>
+            <p class="strobe-pillar-card__desc">
+              Zero-lux studio environment preventing ambient light bleed, ensuring high-contrast stroboscopic traces over a pure black canvas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. PHILOSOPHY QUOTE BLOCK (inspired by sample.jpg) ────────── -->
+    <section class="strobe-quote-section" aria-label="Curatorial Philosophy Quote">
+      <div class="strobe-quote__inner" data-reveal>
+        <div class="strobe-quote__mark">&ldquo;</div>
+        <blockquote class="strobe-quote__text">
+          By overlaying sequential flash pulses onto a single optical exposure, this exhibition breaks time into structured geometric layers, unveiling an intimate and poetic rhythm of form, balance, and kinetic force that remains invisible to the naked eye.
+        </blockquote>
+        <div class="strobe-quote__author">Janaka Chathuranga</div>
+        <div class="strobe-quote__title">High-Speed Motion Researcher &bull; Ruu Arts Studio</div>
+      </div>
+    </section>
+
+    <!-- ── 8. GALLERY STANDARDS & CTA BAR (inspired by sample.jpg) ──── -->
+    <section class="strobe-cta-bar" aria-label="Gallery Standards and Collector Acquisitions">
+      <div class="strobe-cta-bar__inner">
+        <div class="strobe-cta-bar__text" data-reveal>
+          <h3>Gallery Standards &amp; Interactive Experience</h3>
+          <p>
+            Every photograph in this collection is produced on museum-grade archival canvas and metallic pigment prints, ensuring maximum color fidelity and longevity for collectors and fine art enthusiasts. Beyond the visual display, the exhibition page offers an immersive look behind the lens with interactive trigger setup diagrams and exposure calculations. Visitors can also experience a live demonstration station featuring a low-frequency stroboscopic light setup, providing a hands-on understanding of how pulsing light breaks down real-time human movement into breathtaking visual art.
+          </p>
+        </div>
+
+        <div class="strobe-cta-bar__actions" data-reveal>
+          <a href="contact.html" class="btn-strobe-cta-gold">Inquire for Archival Prints</a>
+          <a href="https://wa.me/+94713991194" target="_blank" rel="noopener noreferrer" class="btn-strobe-cta-outline">WhatsApp Direct Consultation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── 9. FULL-SCREEN LIGHTBOX MODAL ─────────────────────── -->
+  <div class="strobe-lightbox" id="strobeLightbox" onclick="closeLightbox(event)">
+    <button type="button" class="strobe-lightbox__close" onclick="closeLightbox(event)" aria-label="Close Lightbox">&times;</button>
+    <div class="strobe-lightbox__content" onclick="event.stopPropagation()">
+      <img src="" alt="" class="strobe-lightbox__img" id="lightboxImg">
+      <p class="strobe-lightbox__caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- ── GLOBAL FOOTER ────────────────────────────────────── -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="footer__brand-logo"><img src="logo.png" alt="Ruu Arts" width="100" height="33"></a>
+        <p class="footer__brand-tagline">An innovative visual art and photography practice based in Sri Lanka, merging graphic design, fine art photography, and cinematic storytelling.</p>
+        <p class="footer__copyright">&copy; 2020&ndash;2026 Ruu Arts. All rights reserved.</p>
+      </div>
+
+      <div class="footer__nav">
+        <h3 class="footer__heading">Navigate</h3>
+        <ul class="footer__links">
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__contact">
+        <h3 class="footer__heading">Get in Touch</h3>
+        <p class="footer__contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:janakachathuranga1122@gmail.com" style="color: inherit; text-decoration: none;">janakachathuranga1122@gmail.com</a>
+        </p>
+        <p class="footer__contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="https://wa.me/+94713991194" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">+94 71 399 1194</a>
+        </p>
+        <div class="footer__social">
+          <a href="https://www.youtube.com/@JanakaChathuranga-i1o7z" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://stock.adobe.com/lk/contributor/213615641/Janaka" aria-label="Adobe Stock" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M14.58 2H24v20L14.58 2zM9.42 2H0v20L9.42 2zm2.58 8.12L17.27 22H13.6l-1.92-4.8h-3.4L12 10.12z"/></svg></a>
+          <a href="https://www.linkedin.com/in/janaka-chathuranga-6baba122b" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></a>
+          <a href="https://wa.me/+94713991194" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>
+          <a href="https://www.instagram.com/janichathuranga1017/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></a>
+          <a href="https://www.facebook.com/share/1K84husLx6/" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978c.401 0 .955.042 1.468.103a9 9 0 0 1 1.141.195v3.325a9 9 0 0 0-.653-.036a27 27 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.7 1.7 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103l-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647"/></svg></a>
+          <a href="https://www.behance.net/janakachathur3" aria-label="Behance" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M16.969 16.927a2.56 2.56 0 0 0 1.901.677a2.5 2.5 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.1 5.1 0 0 1-1.9 2.896a5.3 5.3 0 0 1-3.091.88a5.8 5.8 0 0 1-2.284-.433a4.9 4.9 0 0 1-1.723-1.211a5.7 5.7 0 0 1-1.08-1.874a7 7 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.31 5.31 0 0 1 5.088-3.604a4.9 4.9 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187M6.947 4.084a8 8 0 0 1 1.928.198a4.3 4.3 0 0 1 1.49.638c.418.303.748.711.958 1.182c.241.579.357 1.203.341 1.83a3.5 3.5 0 0 1-.506 1.961a3.7 3.7 0 0 1-1.503 1.287a3.6 3.6 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.6 4.6 0 0 1-.423 2.032a3.95 3.95 0 0 1-1.163 1.413a5.1 5.1 0 0 1-1.683.807a7 7 0 0 1-1.928.259H0V4.084zm-.235 12.9q.464.006.916-.099a2.2 2.2 0 0 0 .766-.332c.228-.158.411-.371.534-.619c.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715a2.62 2.62 0 0 0-1.696-.505h-3.54v4.279zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619a2.34 2.34 0 0 0-1.163.259a2.5 2.5 0 0 0-.738.62a2.4 2.4 0 0 0-.396.792q-.111.36-.137.734h4.769a3.24 3.24 0 0 0-.679-1.785zm-13.813-.648a2.25 2.25 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.9 1.9 0 0 0-.178-.891a1.3 1.3 0 0 0-.495-.533a1.85 1.85 0 0 0-.711-.274a4 4 0 0 0-.835-.073H3.241v3.631h3.293zM21.62 5.122h-5.976v1.527h5.976z"/></svg></a>
+          <a href="https://www.shutterstock.com/g/Ruu%2BArts%2BGraphic" aria-label="Shutterstock" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M9.839 18.761h5.313a1.53 1.53 0 0 0 1.527-1.528v-5.76h5.237v5.76A6.767 6.767 0 0 1 15.152 24H9.839zM14.16 5.237H8.85a1.53 1.53 0 0 0-1.53 1.527v5.761H2.085V6.764A6.763 6.763 0 0 1 8.85 0h5.31z"/></svg></a>
+          <a href="https://www.dreamstime.com/janakachathurang_info" aria-label="Dreamstime" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M21.532 5.153C16.952-1.604 7.118-.402 2.764 4.628C.586 7.105-.241 10.558.059 13.711c.3 2.478 1.201 4.73 2.478 6.231c3.378 4.13 9.234 4.58 13.063 1.953c5.405-3.755 5.03-9.834 2.102-13.214c-5.255-6.006-14.264-.075-10.885 6.757c.825 1.65 2.7 2.552 4.429 2.552c2.402 0 4.279-2.852 3.153-4.579c-1.126-1.802-3.078 0-2.253 1.35c.676 1.052-.75 1.653-1.35 1.503c-1.577-.376-2.329-2.553-1.802-4.354c.45-1.577 2.1-2.628 3.678-2.553c2.177.15 4.58 1.877 4.354 5.63c-.525 6.082-8.484 7.208-11.636 2.853c-4.955-6.982.9-16.366 9.835-13.513c4.58 1.5 7.958 6.907 5.855 12.688c-.825 2.177-1.275 3.002-1.35 3.754c-.377 2.777 8.408-5.856 1.8-15.617z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <span class="footer__bottom-text" style="font-family: 'Inter', sans-serif; font-size: 0.75rem; color: rgba(255,236,195,0.4);">&copy; 2020&ndash;2026 Ruu Arts</span>
+      </div>
+      <p class="footer__developer-credit">
+        Made by <a href="mailto:tharaka9786@gmail.com">L.P.N Tharaka</a> &bull; <a href="mailto:tharaka9786@gmail.com">tharaka9786@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── 10. SCRIPTS ─────────────────────────────────────── -->
+  <script type="module" src="js/main.js"></script>
+
+  <script>
+    // Lightbox modal logic
+    const lightbox = document.getElementById('strobeLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    window.openLightbox = function(src, caption) {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeLightbox = function(e) {
+      if (e) e.stopPropagation();
+      if (!lightbox) return;
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (lightboxImg) lightboxImg.src = '';
+      }, 300);
+    };
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

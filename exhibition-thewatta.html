@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thewatta Church Architecture — Ruu Arts | Fine Art HDR Exhibition</title>
+  <meta name="description" content="Explore Thewatta Church Architecture through High Dynamic Range (HDR) photography by Janaka Chathuranga. A fine art architectural study of the National Basilica of Our Lady of Lanka, Tewatta.">
+  <meta name="keywords" content="Thewatta Church Architecture, National Basilica of Our Lady of Lanka Tewatta, HDR Photography, Sri Lanka Architecture, Janaka Chathuranga, Exposure Bracketing, Fine Art Photography">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/exhibition-thewatta.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <!-- ── NAVIGATION BAR ────────────────────────────────────── -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="navbar__logo" aria-label="Ruu Arts Home">
+      <img src="logo.png" alt="Ruu Arts Logo" width="120" height="40">
+    </a>
+    <nav aria-label="Main Navigation">
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="about.html">About Me</a></li>
+        <li class="dropdown">
+          <a href="portfolio.html">Portfolio</a>
+          <ul class="dropdown-menu">
+            <li><a href="portfolio.html#photography">Photography</a></li>
+            <li><a href="portfolio.html#videography">Videography</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="services.html#photography">Photography</a></li>
+            <li><a href="services.html#videography">Videography</a></li>
+            <li><a href="services.html#editing">Editing</a></li>
+          </ul>
+        </li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ── MOBILE NAVIGATION OVERLAY ─────────────────────────── -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <a href="about.html">About Me</a>
+    <div class="mobile-dropdown">
+      <a href="portfolio.html">Portfolio</a>
+      <div class="mobile-dropdown-menu">
+        <a href="portfolio.html#photography">Photography</a>
+        <a href="portfolio.html#videography">Videography</a>
+      </div>
+    </div>
+    <div class="mobile-dropdown">
+      <a href="services.html">Services</a>
+      <div class="mobile-dropdown-menu">
+        <a href="services.html#photography">Photography</a>
+        <a href="services.html#videography">Videography</a>
+        <a href="services.html#editing">Editing</a>
+      </div>
+    </div>
+    <a href="blog.html">Blog</a>
+    <a href="store.html">Store</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <main>
+    <!-- ── 1. HERO SECTION (Split Editorial Layout inspired by sample.jpg) ─ -->
+    <section class="thewatta-hero" aria-label="Exhibition Hero">
+      <div class="thewatta-hero__inner">
+        <!-- Left Content -->
+        <div class="thewatta-hero__content" data-reveal>
+          <span class="thewatta-hero__eyebrow">Architectural Exhibition &amp; HDR Study</span>
+          <h1 class="thewatta-hero__title">Mastering High Dynamic Range (HDR) Photography</h1>
+          <p class="thewatta-hero__subtitle">A Professional Guide to Physics, Technique, and Post-Processing</p>
+          <p class="thewatta-hero__desc">
+            Unlock the full potential of High Dynamic Range (HDR) photography. Learn exposure bracketing, camera mechanics, technical considerations, and pre-editing workflows through an in-depth fine art architectural documentation of the National Basilica of Our Lady of Lanka, Tewatta.
+          </p>
+          <div class="thewatta-hero__actions">
+            <a href="#exhibition-gallery" class="btn-heritage-primary">
+              <span>Explore Gallery &amp; Guide</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+            </a>
+            <a href="#architectural-history" class="btn-heritage-secondary">
+              <span>Basilica Heritage</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual (Directional Fade to Cream) -->
+        <div class="thewatta-hero__visual">
+          <img
+            src="assets/images/exhibitions/thewatta/hero-feature.jpg"
+            alt="The National Basilica of Our Lady of Lanka Tewatta — Architectural HDR Study"
+            class="thewatta-hero__img"
+            loading="eager"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2. HISTORIC MILESTONES RIBBON BAR (inspired by sample.jpg) ─ -->
+    <section class="heritage-ribbon-bar" aria-label="Historical Timeline Milestones">
+      <div class="heritage-ribbon-bar__inner">
+        <div class="heritage-ribbon-item">
+          <div class="heritage-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <span class="heritage-ribbon-item__year">1939</span>
+          <span class="heritage-ribbon-item__title">Wartime Threat</span>
+        </div>
+
+        <div class="heritage-ribbon-item">
+          <div class="heritage-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="heritage-ribbon-item__year">1940</span>
+          <span class="heritage-ribbon-item__title">The Solemn Vow</span>
+        </div>
+
+        <div class="heritage-ribbon-item">
+          <div class="heritage-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <span class="heritage-ribbon-item__year">1942</span>
+          <span class="heritage-ribbon-item__title">Easter Raid</span>
+        </div>
+
+        <div class="heritage-ribbon-item">
+          <div class="heritage-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <span class="heritage-ribbon-item__year">1950</span>
+          <span class="heritage-ribbon-item__title">Foundation Stone</span>
+        </div>
+
+        <div class="heritage-ribbon-item">
+          <div class="heritage-ribbon-item__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V7l7-4 7 4v14M10 9h4M10 13h4M10 17h4"/></svg>
+          </div>
+          <span class="heritage-ribbon-item__year">1974</span>
+          <span class="heritage-ribbon-item__title">Solemn Consecration</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. ARCHITECTURAL STORIES SECTION (inspired by sample.jpg) ── -->
+    <section class="arch-stories-section" id="architectural-history" aria-label="Architectural Synthesis">
+      <div class="arch-stories__inner">
+        <!-- Left Story Text -->
+        <div class="arch-stories__left" data-reveal>
+          <span class="arch-stories__eyebrow">Architectural Stories</span>
+          <h2 class="arch-stories__title">Where Sacred History Meets Stone Artistry</h2>
+          <p class="arch-stories__desc">
+            Nestled in Ragama, Sri Lanka, the <strong>National Basilica of Our Lady of Lanka, Tewatta</strong> stands as the pinnacle of Sri Lankan Catholic heritage. More than a sanctuary of prayer, it is a monument born out of wartime providence and a masterpiece of architectural synthesis blending European Basilica proportions with indigenous Sri Lankan craftsmanship.
+          </p>
+          <p class="arch-stories__desc">
+            Built upon a massive natural granite rock base, the sanctuary exudes spiritual grounding. The hand-hewn stone pillars, grand arches, and vaulted ceilings incorporate ancient Sinhalese floral patterns—<em>Liyawel</em> and sacred Lotus motifs inspired by classical Anuradhapura and Polonnaruwa art—while vibrant stained glass filters tropical light into luminous color spectrums.
+          </p>
+          <a href="#exhibition-gallery" class="arch-stories__link">
+            <span>Discover The HDR Photo Study</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Right 3-Photo Vertical Gallery (matching sample.jpg 3-column photo grid) -->
+        <div class="arch-stories__gallery-grid" data-reveal>
+          <div class="arch-stories__card" onclick="openLightbox('assets/images/exhibitions/thewatta/arch-story-1.jpg', 'The National Basilica — Vertical Altar Perspective & Granite Arches')">
+            <img src="assets/images/exhibitions/thewatta/arch-story-1.jpg" alt="National Basilica Vertical Nave and Granite Sanctuary" loading="lazy">
+          </div>
+          <div class="arch-stories__card" onclick="openLightbox('assets/images/exhibitions/thewatta/arch-story-2.jpg', 'Thewatta Basilica — Classical Roman Proportions & Indigenous Stonecraft')">
+            <img src="assets/images/exhibitions/thewatta/arch-story-2.jpg" alt="Thewatta Church Architecture Stone Arches" loading="lazy">
+          </div>
+          <div class="arch-stories__card" onclick="openLightbox('assets/images/exhibitions/thewatta/arch-story-3.jpg', 'Intricate Sacred Stained-Glass & Natural Radiance')">
+            <img src="assets/images/exhibitions/thewatta/arch-story-3.jpg" alt="Sacred Interior Light and Stained Glass Window" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. COMPLETE HDR PHOTOGRAPHY GUIDE & IMAGE FLOW ────── -->
+    <!-- (Strictly following the layout of https://ruuart.blogspot.com/2026/10/mastering-high-dynamic-range-hdr.html) -->
+    <section class="hdr-article-section" id="exhibition-gallery" aria-label="HDR Photographic Guide & Gallery">
+      <div class="hdr-article__inner">
+
+        <!-- Article Lead Introduction -->
+        <div class="hdr-article__intro-block" data-reveal>
+          <p class="hdr-article__intro-lead">
+            &ldquo;Unlock the full potential of High Dynamic Range (HDR) photography. Learn exposure bracketing, camera mechanics, technical considerations, and pre-editing workflows from a fine art photography expert.&rdquo;
+          </p>
+        </div>
+
+        <!-- PLATE 1 (HDR image 008.jpg -> hdr-image-008.jpg) -->
+        <figure class="hdr-plate-figure" data-reveal>
+          <div class="hdr-plate-frame" onclick="openLightbox('assets/images/exhibitions/thewatta/hdr-image-008.jpg', 'Plate I: National Basilica of Our Lady of Lanka — Full Interior Nave Dynamic Range')">
+            <span class="hdr-plate-badge">Plate I &bull; 32-Bit HDR</span>
+            <img
+              src="assets/images/exhibitions/thewatta/hdr-image-008.jpg"
+              alt="Mastering High Dynamic Range Photography — Thewatta Church Interior HDR Plate 1"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="hdr-plate-caption">
+            <span class="hdr-plate-caption__title">The National Basilica Nave — Balanced Exposure Across Extremes</span>
+            <span class="hdr-plate-caption__meta">5-Exposure Bracket &bull; ISO 100 &bull; f/11</span>
+          </figcaption>
+        </figure>
+
+        <!-- SECTION: Understanding the Limits of the Camera Sensor -->
+        <article class="hdr-block" data-reveal>
+          <h2 class="hdr-block__title">Understanding the Limits of the Camera Sensor</h2>
+          <p>
+            In photography, one of the greatest technical challenges we face is the limitation of human optics versus digital camera sensors. The human eye is a remarkable optical system capable of processing roughly 20 to 24 stops of dynamic range simultaneously. We can easily peer out of a dimly lit cathedral interior and still perceive the vivid, cloud-dappled sky outside without losing detail in either extreme.
+          </p>
+        </article>
+
+        <!-- PLATE 2 (HDR image 002.jpg -> hdr-image-002.jpg) -->
+        <figure class="hdr-plate-figure" data-reveal>
+          <div class="hdr-plate-frame" onclick="openLightbox('assets/images/exhibitions/thewatta/hdr-image-002.jpg', 'Plate II: Altar & Stained Glass Illumination Under Extreme Contrast')">
+            <span class="hdr-plate-badge">Plate II &bull; Optical Dynamics</span>
+            <img
+              src="assets/images/exhibitions/thewatta/hdr-image-002.jpg"
+              alt="High Dynamic Range Church Sanctuary Altar — Plate 2"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="hdr-plate-caption">
+            <span class="hdr-plate-caption__title">Sanctuary Illumination &bull; Preserving Stained-Glass Brilliance</span>
+            <span class="hdr-plate-caption__meta">7-Exposure Bracket &bull; ISO 100 &bull; f/8</span>
+          </figcaption>
+        </figure>
+
+        <!-- SECTION: Sensor Compromise Callout -->
+        <article class="hdr-block" data-reveal>
+          <p>
+            A modern camera sensor, no matter how advanced, typically maxes out between 12 to 15 stops of dynamic range. When a scene presents a high-contrast environment where the ratio between the brightest highlights and the deepest shadows exceeds what your sensor can capture in a single frame, the digital camera faces a compromise:
+          </p>
+
+          <div class="hdr-callout-box">
+            <ul>
+              <li><strong>Blow out the highlights</strong> (resulting in pure white, unrecoverable clipped pixels).</li>
+              <li><strong>Crush the shadows</strong> (resulting in deep black, noisy, detail-less shadow areas).</li>
+            </ul>
+          </div>
+
+          <p>
+            This is where <strong>High Dynamic Range (HDR) Photography</strong> becomes essential. HDR is not a superficial filter; it is a fundamental optical and digital technique that bridges the gap between human perception and digital capture.
+          </p>
+        </article>
+
+        <!-- PLATE 3 (HDR image 003.jpg -> hdr-image-003.jpg) -->
+        <figure class="hdr-plate-figure" data-reveal>
+          <div class="hdr-plate-frame" onclick="openLightbox('assets/images/exhibitions/thewatta/hdr-image-003.jpg', 'Plate III: Archway Geometry & Deep Granite Texture Recovery')">
+            <span class="hdr-plate-badge">Plate III &bull; Tone Synthesis</span>
+            <img
+              src="assets/images/exhibitions/thewatta/hdr-image-003.jpg"
+              alt="High Dynamic Range Architectural Archways — Plate 3"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="hdr-plate-caption">
+            <span class="hdr-plate-caption__title">Granite Vaulting &bull; Shadow Tone Recovery Without Noise</span>
+            <span class="hdr-plate-caption__meta">5-Exposure Bracket &bull; ISO 100 &bull; f/11</span>
+          </figcaption>
+        </figure>
+
+        <!-- SECTION: What is HDR Photography -->
+        <article class="hdr-block" data-reveal>
+          <h2 class="hdr-block__title">What is HDR Photography and How Does It Impact the Image?</h2>
+          <p>
+            At its core, HDR photography involves capturing multiple distinct exposures of the exact same composition at different exposure levels and blending them into a single 32-bit float image file.
+          </p>
+        </article>
+
+        <!-- PLATE 4 (HDR image 004.jpg -> hdr-image-004.jpg) -->
+        <figure class="hdr-plate-figure" data-reveal>
+          <div class="hdr-plate-frame" onclick="openLightbox('assets/images/exhibitions/thewatta/hdr-image-004.jpg', 'Plate IV: Three-Dimensional Spatial Depth & Micro-Contrast')">
+            <span class="hdr-plate-badge">Plate IV &bull; Spatial Volume</span>
+            <img
+              src="assets/images/exhibitions/thewatta/hdr-image-004.jpg"
+              alt="High Dynamic Range Sacred Architecture Depth — Plate 4"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="hdr-plate-caption">
+            <span class="hdr-plate-caption__title">Spatial Volumetrics &bull; Authentic Depth Across Structural Transepts</span>
+            <span class="hdr-plate-caption__meta">5-Exposure Bracket &bull; ISO 100 &bull; f/11</span>
+          </figcaption>
+        </figure>
+
+        <!-- SECTION: The Visual Impact of HDR on Fine Art Imagery -->
+        <article class="hdr-block" data-reveal>
+          <h2 class="hdr-block__title">The Visual Impact of HDR on Fine Art Imagery</h2>
+          <p>
+            When executed correctly, HDR photography changes the final visual narrative significantly. Highlights retain their subtle color variations, while shadow areas reveal rich textures without digital noise. Finer architectural textures such as hand-hewn granite, carved teak wood, or stone masonry gain three-dimensional depth. The final merged file possesses complete information across the entire histogram spectrum, giving you ultimate creative control during color grading.
+          </p>
+        </article>
+
+        <!-- PLATE 5 (HDR image 005.jpg -> hdr-image-005.jpg) -->
+        <figure class="hdr-plate-figure" data-reveal>
+          <div class="hdr-plate-frame" onclick="openLightbox('assets/images/exhibitions/thewatta/hdr-image-005.jpg', 'Plate V: Luminous Window Bays & Classical Roman Columns')">
+            <span class="hdr-plate-badge">Plate V &bull; Optical Latitude</span>
+            <img
+              src="assets/images/exhibitions/thewatta/hdr-image-005.jpg"
+              alt="High Dynamic Range Basilica Columns and Archways — Plate 5"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="hdr-plate-caption">
+            <span class="hdr-plate-caption__title">Corinthian Accents &amp; Natural Light Filtering</span>
+            <span class="hdr-plate-caption__meta">5-Exposure Bracket &bull; ISO 100 &bull; f/8</span>
+          </figcaption>
+        </figure>
+
+        <!-- SECTION: Technical Aspects & Exposure Bracketing Mechanics -->
+        <article class="hdr-block" data-reveal>
+          <h2 class="hdr-block__title">Technical Aspects &amp; Exposure Bracketing Mechanics</h2>
+          <p>
+            To execute professional HDR captures, you must understand the underlying mechanics of Exposure Bracketing.
+          </p>
+          <h3 class="hdr-block__subtitle">What is Exposure Bracketing?</h3>
+        </article>
+
+        <!-- PLATE 6 (HDR image 006.jpg -> hdr-image-006.jpg) -->
+        <figure class="hdr-plate-figure" data-reveal>
+          <div class="hdr-plate-frame" onclick="openLightbox('assets/images/exhibitions/thewatta/hdr-image-006.jpg', 'Plate VI: Symmetrical Longitudinal Perspective of the Basilica Nave')">
+            <span class="hdr-plate-badge">Plate VI &bull; Exposure Sequence</span>
+            <img
+              src="assets/images/exhibitions/thewatta/hdr-image-006.jpg"
+              alt="High Dynamic Range Architectural Symmetry — Plate 6"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="hdr-plate-caption">
+            <span class="hdr-plate-caption__title">Longitudinal Symmetry &bull; Full-Spectrum Histogram Precision</span>
+            <span class="hdr-plate-caption__meta">7-Exposure Bracket &bull; ISO 100 &bull; f/11</span>
+          </figcaption>
+        </figure>
+
+        <!-- SECTION: Bracketing Technical Details -->
+        <article class="hdr-block" data-reveal>
+          <p>
+            Exposure Bracketing (Auto Exposure Bracketing or AEB) is a technique where the camera automatically takes a rapid succession of shots—usually 3, 5, or 7 frames—each at a different Exposure Value (EV):
+          </p>
+
+          <ul class="hdr-specs-list">
+            <li class="hdr-specs-item">
+              <strong>3-Frame Bracket: -2, +0, +2</strong>
+              <span>Ideal for moderate contrast scenes and open courtyards.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>5-Frame Bracket: -2, -1, 0, +1, +2</strong>
+              <span>Standard for high-contrast interior architecture and granite stonework.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>7-Frame Bracket: -3 to +3 in 1 EV Increments</strong>
+              <span>Required for extreme environments like sacred stained-glass interiors against dark stone sanctuaries.</span>
+            </li>
+          </ul>
+
+          <h3 class="hdr-block__subtitle">Vary Shutter Speed, Keep Aperture Constant!</h3>
+          <p>
+            When setting up exposure bracketing manually or via AEB, <strong>never change your Aperture or ISO between bracketed shots</strong>.
+          </p>
+          <div class="hdr-callout-box">
+            <ul>
+              <li><strong>Changing the Aperture (f-stop)</strong> alters the Depth of Field (DoF), causing focus mismatches and optical artifacts when blending images.</li>
+              <li><strong>Changing the ISO</strong> introduces varying noise profiles across exposures.</li>
+            </ul>
+          </div>
+          <p>
+            Always change <strong>Shutter Speed</strong> to adjust exposure values while keeping Aperture (e.g., f/8 or f/11) and ISO (e.g., Base ISO 100) rigidly locked.
+          </p>
+
+          <h3 class="hdr-block__subtitle">Key Factors to Consider When Shooting HDR</h3>
+          <p>
+            Shooting HDR requires rigorous technical discipline on-field. Here are the non-negotiable rules for capturing clean HDR brackets:
+          </p>
+          <ul class="hdr-specs-list">
+            <li class="hdr-specs-item">
+              <strong>Heavy-Duty Tripod</strong>
+              <span>Because exposures will extend into slow shutter speeds (often several seconds for +2 or +3 interior shots), any camera movement will ruin image alignment.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Shoot Exclusively in Uncompressed RAW</strong>
+              <span>JPEG compression discards crucial 14-bit sensor data. RAW files retain maximum dynamic data required for tone mapping.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Manual Focus Lock</strong>
+              <span>Auto-focus must be disabled once focused on your hyperfocal distance. If the camera hunts for focus between bracketed frames, the images cannot be merged cleanly.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Beware of Scene Motion (Ghosting)</strong>
+              <span>Wind-blown tree leaves, moving pedestrians, or flowing water create "ghost" artifacts when merged. Use de-ghosting algorithms during post-processing or shoot when motion is minimal.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- PLATE 7 (HDR image 007.JPG -> hdr-image-007.jpg) -->
+        <figure class="hdr-plate-figure" data-reveal>
+          <div class="hdr-plate-frame" onclick="openLightbox('assets/images/exhibitions/thewatta/hdr-image-007.jpg', 'Plate VII: High-Contrast Vaulted Granite Ceiling & Stained Glass Transept')">
+            <span class="hdr-plate-badge">Plate VII &bull; De-Ghosting &amp; RAW Blend</span>
+            <img
+              src="assets/images/exhibitions/thewatta/hdr-image-007.jpg"
+              alt="High Dynamic Range Stained Glass Transept — Plate 7"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="hdr-plate-caption">
+            <span class="hdr-plate-caption__title">Granite Vaulting Transept &bull; 14-Bit Linear Uncompressed Merge</span>
+            <span class="hdr-plate-caption__meta">5-Exposure Bracket &bull; ISO 100 &bull; f/11</span>
+          </figcaption>
+        </figure>
+
+        <!-- SECTION: Essential Pre-Editing & Post-Processing Techniques -->
+        <article class="hdr-block" data-reveal>
+          <h2 class="hdr-block__title">Essential Pre-Editing &amp; Post-Processing Techniques</h2>
+          <p>
+            Once you have captured your bracketed RAW files, the true power of HDR comes alive in the post-processing stage (using tools like Adobe Lightroom, Camera Raw, or Lightroom Classic).
+          </p>
+
+          <h3 class="hdr-block__subtitle">Step 1: Pre-Editing RAW Corrections (Batch Apply)</h3>
+          <p>
+            Before merging your RAW files into a unified 32-bit HDR DNG file, apply these fundamental corrections across all bracketed frames simultaneously:
+          </p>
+          <ul class="hdr-specs-list">
+            <li class="hdr-specs-item">
+              <strong>Enable Profile Corrections</strong>
+              <span>Removes geometric lens distortion and optical vignetting native to your lens.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Remove Chromatic Aberration</strong>
+              <span>Eliminates purple and green fringing along harsh high-contrast edges like window frames.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Set White Balance to Manual Preset</strong>
+              <span>Prevents color temperature shifts across varied shutter speeds (e.g. Daylight 5500K or Tungsten 3200K).</span>
+            </li>
+          </ul>
+
+          <h3 class="hdr-block__subtitle">Step 2: Merging to HDR (32-Bit Floating File)</h3>
+          <p>
+            In Lightroom or Photoshop, select your 3, 5, or 7 RAW files, right-click, and select <strong>Photo Merge &gt; HDR</strong>:
+          </p>
+          <ul class="hdr-specs-list">
+            <li class="hdr-specs-item">
+              <strong>Auto Align</strong>
+              <span>Corrects sub-pixel shifts even when using a stable tripod.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Auto Tone</strong>
+              <span>Provides a balanced starting histogram that you will subsequently fine-tune.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>De-Ghosting Amount</strong>
+              <span>Set to Low or Medium if people or leaves moved during the exposure sequence.</span>
+            </li>
+          </ul>
+
+          <h3 class="hdr-block__subtitle">Step 3: Tonal Mapping &amp; Color Grading</h3>
+          <p>
+            Once merged, you receive a 32-bit float DNG file. The dynamic range is now compressed into a workable histogram. Proceed with these precise edits:
+          </p>
+          <ul class="hdr-specs-list">
+            <li class="hdr-specs-item">
+              <strong>Highlights Slider (-50 to -80)</strong>
+              <span>Recovers radiant stained-glass hues and bright sky details through cathedral apertures.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Shadows Slider (+30 to +60)</strong>
+              <span>Gently lifts stone carvings and dark timber ceilings without elevating noise floors.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Whites &amp; Blacks (Alt-Click Calibration)</strong>
+              <span>Sets the true black point and luminous white clipping thresholds.</span>
+            </li>
+            <li class="hdr-specs-item">
+              <strong>Avoid Over-Saturation</strong>
+              <span>Maintain authentic organic color temperatures to preserve fine art credibility.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- PLATE 8 (HDR image 001.jpg -> hdr-image-001.jpg) -->
+        <figure class="hdr-plate-figure" data-reveal>
+          <div class="hdr-plate-frame" onclick="openLightbox('assets/images/exhibitions/thewatta/hdr-image-001.jpg', 'Plate VIII: Final Mastered HDR Tone Map — The National Basilica of Our Lady of Lanka')">
+            <span class="hdr-plate-badge">Plate VIII &bull; Master Fine Art Print</span>
+            <img
+              src="assets/images/exhibitions/thewatta/hdr-image-001.jpg"
+              alt="Master High Dynamic Range Architectural Fine Art Print — Plate 8"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="hdr-plate-caption">
+            <span class="hdr-plate-caption__title">The Basilica Sanctuary &bull; 32-Bit Mastered Fine Art Tone Map</span>
+            <span class="hdr-plate-caption__meta">7-Exposure Composite &bull; ISO 100 &bull; 1/4s to 15s</span>
+          </figcaption>
+        </figure>
+
+        <!-- SECTION: The Fine Art Philosophy of HDR -->
+        <article class="hdr-block" data-reveal>
+          <h2 class="hdr-block__title">The Fine Art Philosophy of HDR</h2>
+          <p>
+            High Dynamic Range photography is not a magic fix for poor lighting; it is a precise scientific method of mastering contrast. As fine art photographers and architectural documentarians, our goal is never to create unnatural, hyper-realized images, but to honor the authentic quietude, light, and geometry of the spaces we photograph.
+          </p>
+          <p>
+            By mastering exposure bracketing, maintaining rigid camera setups, and applying refined pre-editing workflows, you turn optical sensor limitations into a canvas for timeless architectural storytelling.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 5. TECHNICAL DISCIPLINE PILLARS (Dark section from sample.jpg) ── -->
+    <section class="tech-pillars-section" aria-label="Technical Discipline Pillars">
+      <div class="tech-pillars__inner">
+        <div class="tech-pillars__header" data-reveal>
+          <span class="tech-pillars__eyebrow">Field Discipline</span>
+          <h2 class="tech-pillars__title">Four Pillars of Architectural HDR</h2>
+        </div>
+
+        <div class="tech-pillars__grid">
+          <!-- Pillar 1 -->
+          <div class="tech-pillar-card" data-reveal>
+            <div class="tech-pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M5 22l4-15M19 22l-4-15"/></svg>
+            </div>
+            <h3 class="tech-pillar-card__title">Tripod Rigidity</h3>
+            <p class="tech-pillar-card__desc">
+              Zero vibration throughout multi-second bracket exposures (+2 and +3 EV). Eliminates microscopic alignment shift between frames.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="tech-pillar-card" data-reveal>
+            <div class="tech-pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3 class="tech-pillar-card__title">14-Bit Linear RAW</h3>
+            <p class="tech-pillar-card__desc">
+              Pure uncompressed sensor data retaining full bit-depth. Bypasses lossy camera JPEG compression curves.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="tech-pillar-card" data-reveal>
+            <div class="tech-pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+            </div>
+            <h3 class="tech-pillar-card__title">Hyperfocal Lock</h3>
+            <p class="tech-pillar-card__desc">
+              Manual focus locked to hyperfocal distance. Completely eliminates optical breathing and focus hunting during AEB sequences.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="tech-pillar-card" data-reveal>
+            <div class="tech-pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 class="tech-pillar-card__title">De-Ghosting Physics</h3>
+            <p class="tech-pillar-card__desc">
+              Algorithmic masking of transient motion artifacts (pedestrians, flowing vestments, wind-blown foliage) during 32-bit DNG generation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6. PHILOSOPHY QUOTE BLOCK (inspired by sample.jpg) ────────── -->
+    <section class="philosophy-quote-section" aria-label="Curatorial Quote">
+      <div class="philosophy-quote__inner" data-reveal>
+        <div class="philosophy-quote__mark">&ldquo;</div>
+        <blockquote class="philosophy-quote__text">
+          High Dynamic Range photography is not a magic fix for poor lighting; it is a precise scientific method of mastering contrast. As fine art photographers and architectural documentarians, our goal is never to create unnatural, hyper-realized images, but to honor the authentic quietude, light, and geometry of the spaces we photograph.
+        </blockquote>
+        <div class="philosophy-quote__author">Janaka Chathuranga</div>
+        <div class="philosophy-quote__title">Visual Artist, Cinematographer &bull; Ruu Arts Studio</div>
+      </div>
+    </section>
+
+    <!-- ── 7. PRINT ACQUISITION CTA BAR (Burgundy bar from sample.jpg) ─ -->
+    <section class="heritage-cta-bar" aria-label="Print Acquisitions and Inquiries">
+      <div class="heritage-cta-bar__inner">
+        <div class="heritage-cta-bar__text">
+          <h3>Thewatta Basilica Fine Art Prints</h3>
+          <p>Limited-edition archival pigment prints on museum-grade rag paper are available for collectors and institutions.</p>
+        </div>
+        <div class="heritage-cta-bar__btn-group">
+          <a href="contact.html" class="btn-heritage-light">Inquire for Print</a>
+          <a href="https://wa.me/+94713991194" target="_blank" rel="noopener noreferrer" class="btn-heritage-outline">WhatsApp Direct</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── 8. FULL-SCREEN LIGHTBOX MODAL ─────────────────────── -->
+  <div class="hdr-lightbox" id="hdrLightbox" onclick="closeLightbox(event)">
+    <button type="button" class="hdr-lightbox__close" onclick="closeLightbox(event)" aria-label="Close Lightbox">&times;</button>
+    <div class="hdr-lightbox__content" onclick="event.stopPropagation()">
+      <img src="" alt="" class="hdr-lightbox__img" id="lightboxImg">
+      <p class="hdr-lightbox__caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- ── GLOBAL FOOTER ────────────────────────────────────── -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="footer__brand-logo"><img src="logo.png" alt="Ruu Arts" width="100" height="33"></a>
+        <p class="footer__brand-tagline">An innovative visual art and photography practice based in Sri Lanka, merging graphic design, fine art photography, and cinematic storytelling.</p>
+        <p class="footer__copyright">&copy; 2020&ndash;2026 Ruu Arts. All rights reserved.</p>
+      </div>
+
+      <div class="footer__nav">
+        <h3 class="footer__heading">Navigate</h3>
+        <ul class="footer__links">
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__contact">
+        <h3 class="footer__heading">Get in Touch</h3>
+        <p class="footer__contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:janakachathuranga1122@gmail.com" style="color: inherit; text-decoration: none;">janakachathuranga1122@gmail.com</a>
+        </p>
+        <p class="footer__contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="https://wa.me/+94713991194" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">+94 71 399 1194</a>
+        </p>
+        <div class="footer__social">
+          <a href="https://www.youtube.com/@JanakaChathuranga-i1o7z" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://stock.adobe.com/lk/contributor/213615641/Janaka" aria-label="Adobe Stock" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M14.58 2H24v20L14.58 2zM9.42 2H0v20L9.42 2zm2.58 8.12L17.27 22H13.6l-1.92-4.8h-3.4L12 10.12z"/></svg></a>
+          <a href="https://www.linkedin.com/in/janaka-chathuranga-6baba122b" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></a>
+          <a href="https://wa.me/+94713991194" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>
+          <a href="https://www.instagram.com/janichathuranga1017/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></a>
+          <a href="https://www.facebook.com/share/1K84husLx6/" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978c.401 0 .955.042 1.468.103a9 9 0 0 1 1.141.195v3.325a9 9 0 0 0-.653-.036a27 27 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.7 1.7 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103l-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647"/></svg></a>
+          <a href="https://www.behance.net/janakachathur3" aria-label="Behance" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M16.969 16.927a2.56 2.56 0 0 0 1.901.677a2.5 2.5 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.1 5.1 0 0 1-1.9 2.896a5.3 5.3 0 0 1-3.091.88a5.8 5.8 0 0 1-2.284-.433a4.9 4.9 0 0 1-1.723-1.211a5.7 5.7 0 0 1-1.08-1.874a7 7 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.31 5.31 0 0 1 5.088-3.604a4.9 4.9 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187M6.947 4.084a8 8 0 0 1 1.928.198a4.3 4.3 0 0 1 1.49.638c.418.303.748.711.958 1.182c.241.579.357 1.203.341 1.83a3.5 3.5 0 0 1-.506 1.961a3.7 3.7 0 0 1-1.503 1.287a3.6 3.6 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.6 4.6 0 0 1-.423 2.032a3.95 3.95 0 0 1-1.163 1.413a5.1 5.1 0 0 1-1.683.807a7 7 0 0 1-1.928.259H0V4.084zm-.235 12.9q.464.006.916-.099a2.2 2.2 0 0 0 .766-.332c.228-.158.411-.371.534-.619c.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715a2.62 2.62 0 0 0-1.696-.505h-3.54v4.279zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619a2.34 2.34 0 0 0-1.163.259a2.5 2.5 0 0 0-.738.62a2.4 2.4 0 0 0-.396.792q-.111.36-.137.734h4.769a3.24 3.24 0 0 0-.679-1.785zm-13.813-.648a2.25 2.25 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.9 1.9 0 0 0-.178-.891a1.3 1.3 0 0 0-.495-.533a1.85 1.85 0 0 0-.711-.274a4 4 0 0 0-.835-.073H3.241v3.631h3.293zM21.62 5.122h-5.976v1.527h5.976z"/></svg></a>
+          <a href="https://www.shutterstock.com/g/Ruu%2BArts%2BGraphic" aria-label="Shutterstock" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M9.839 18.761h5.313a1.53 1.53 0 0 0 1.527-1.528v-5.76h5.237v5.76A6.767 6.767 0 0 1 15.152 24H9.839zM14.16 5.237H8.85a1.53 1.53 0 0 0-1.53 1.527v5.761H2.085V6.764A6.763 6.763 0 0 1 8.85 0h5.31z"/></svg></a>
+          <a href="https://www.dreamstime.com/janakachathurang_info" aria-label="Dreamstime" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M21.532 5.153C16.952-1.604 7.118-.402 2.764 4.628C.586 7.105-.241 10.558.059 13.711c.3 2.478 1.201 4.73 2.478 6.231c3.378 4.13 9.234 4.58 13.063 1.953c5.405-3.755 5.03-9.834 2.102-13.214c-5.255-6.006-14.264-.075-10.885 6.757c.825 1.65 2.7 2.552 4.429 2.552c2.402 0 4.279-2.852 3.153-4.579c-1.126-1.802-3.078 0-2.253 1.35c.676 1.052-.75 1.653-1.35 1.503c-1.577-.376-2.329-2.553-1.802-4.354c.45-1.577 2.1-2.628 3.678-2.553c2.177.15 4.58 1.877 4.354 5.63c-.525 6.082-8.484 7.208-11.636 2.853c-4.955-6.982.9-16.366 9.835-13.513c4.58 1.5 7.958 6.907 5.855 12.688c-.825 2.177-1.275 3.002-1.35 3.754c-.377 2.777 8.408-5.856 1.8-15.617z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <span class="footer__bottom-text" style="font-family: 'Inter', sans-serif; font-size: 0.75rem; color: rgba(255,236,195,0.4);">&copy; 2020&ndash;2026 Ruu Arts</span>
+      </div>
+      <p class="footer__developer-credit">
+        Made by <a href="mailto:tharaka9786@gmail.com">L.P.N Tharaka</a> &bull; <a href="mailto:tharaka9786@gmail.com">tharaka9786@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ─────────────────────────────────────────── -->
+  <script type="module" src="js/main.js"></script>
+
+  <script>
+    // Lightbox modal logic
+    const lightbox = document.getElementById('hdrLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    window.openLightbox = function(src, caption) {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeLightbox = function(e) {
+      if (e) e.stopPropagation();
+      if (!lightbox) return;
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (lightboxImg) lightboxImg.src = '';
+      }, 300);
+    };
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

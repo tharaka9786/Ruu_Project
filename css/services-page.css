@@ -1,0 +1,276 @@
+/* css/services-page.css */
+
+/* ─── HERO ─────────────────────────────────────────────── */
+.srv-hero {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 400px;
+  overflow: hidden;
+  background: var(--clr-black);
+}
+
+.srv-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0.8;
+}
+
+.srv-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(9,10,10,0.3) 0%,
+    rgba(9,10,10,0.8) 100%
+  );
+}
+
+.srv-hero__content {
+  position: absolute;
+  bottom: 15%;
+  left: 8%;
+  opacity: 0;
+  animation: fadeInUp 1s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
+}
+
+.srv-hero__title {
+  font-family: var(--ff-heading);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 300;
+  color: var(--clr-cream);
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.srv-hero__rule {
+  width: 70px;
+  height: 1px;
+  background: var(--clr-gold);
+  border: none;
+  margin: 0;
+}
+
+/* ─── SPLIT SECTIONS ───────────────────────────────────── */
+.srv-section {
+  background: var(--clr-black);
+  padding: var(--space-3xl) 0 0;
+}
+
+/* Adds padding to the bottom of the last section */
+.srv-section:last-of-type {
+  padding-bottom: var(--space-3xl);
+}
+
+.srv-section__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-3xl);
+  border-bottom: 1px solid rgba(255,236,195,0.1);
+  padding-bottom: var(--space-3xl);
+}
+
+.srv-section:last-of-type .srv-section__inner {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.srv-section__left {
+  position: relative;
+}
+
+/* Make left column sticky on desktop */
+@media (min-width: 992px) {
+  .srv-section__left-sticky {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+.srv-section__heading {
+  font-family: var(--ff-heading);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--clr-cream);
+  line-height: 1.2;
+  margin-bottom: var(--space-lg);
+}
+
+.srv-section__cta {
+  display: inline-block;
+  padding: 0.9rem 2.5rem;
+  border: 1px solid var(--clr-gold);
+  background: transparent;
+  color: var(--clr-cream);
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s;
+  margin-top: var(--space-sm);
+}
+
+.srv-section__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--clr-gold);
+  transform: translateX(-101%);
+  transition: transform 0.4s;
+  z-index: 0;
+}
+
+.srv-section__cta:hover::before {
+  transform: translateX(0);
+}
+
+.srv-section__cta:hover {
+  color: var(--clr-black);
+}
+
+.srv-section__cta span {
+  position: relative;
+  z-index: 1;
+}
+
+.srv-section__right {
+  font-family: var(--ff-body);
+  font-size: 1.05rem;
+  color: rgba(255,236,195,0.75);
+  line-height: 1.8;
+}
+
+.srv-section__right h3 {
+  font-family: var(--ff-heading);
+  font-size: 1.8rem;
+  color: var(--clr-cream);
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+}
+
+.srv-section__right p {
+  margin-bottom: var(--space-md);
+}
+
+.srv-section__right ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: var(--space-md);
+}
+
+.srv-section__right li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.srv-section__right li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--clr-gold);
+}
+
+/* Highlighting rates */
+.srv-rate {
+  display: block;
+  font-family: var(--ff-body);
+  font-size: 1.1rem;
+  color: var(--clr-gold);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+/* ─── SERVICES TABLE ───────────────────────────────────── */
+.srv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-md);
+}
+
+.srv-table th {
+  text-align: left;
+  font-family: var(--ff-heading);
+  font-size: 1.2rem;
+  color: var(--clr-cream);
+  font-weight: 400;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--clr-gold);
+}
+
+.srv-table td {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255,236,195,0.1);
+  vertical-align: top;
+}
+
+.srv-table td:nth-child(1) {
+  font-family: var(--ff-body);
+  font-weight: 600;
+  color: var(--clr-cream);
+  width: 30%;
+  padding-right: 1rem;
+}
+
+.srv-table td:nth-child(2) {
+  width: 50%;
+  padding-right: 1rem;
+}
+
+.srv-table td:nth-child(3) {
+  width: 20%;
+  color: var(--clr-gold);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ─── RESPONSIVE ───────────────────────────────────────── */
+@media (max-width: 991px) {
+  .srv-section__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  
+  .srv-section__heading {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .srv-table th, .srv-table td {
+    display: block;
+    width: 100% !important;
+    text-align: left !important;
+  }
+  
+  .srv-table td {
+    padding: 0.5rem 0;
+    border-bottom: none;
+  }
+  
+  .srv-table tr {
+    display: block;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255,236,195,0.1);
+  }
+  
+  .srv-table th {
+    display: none;
+  }
+  
+  .srv-table td:nth-child(1) {
+    font-size: 1.1rem;
+    color: var(--clr-gold);
+  }
+}

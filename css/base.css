@@ -1,0 +1,52 @@
+/* css/base.css */
+
+body {
+  font-family: var(--ff-body);
+  background-color: var(--clr-black);
+  color: var(--clr-cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ff-heading);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--clr-teal);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+a:hover {
+  color: var(--clr-cream);
+}
+
+::selection {
+  background-color: var(--clr-indigo);
+  color: var(--clr-cream);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.section-padding {
+  padding: var(--space-3xl) 0;
+}

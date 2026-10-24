@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traditional Culinary Heritage — Ruu Arts | Heirloom Recipes &amp; Artisanal Culture</title>
+  <meta name="description" content="Traditional Culinary Heritage by Janaka Chathuranga — an authentic fine art photography portrait of heirloom recipes, artisanal flavors, and culinary culture.">
+  <meta name="keywords" content="Traditional Culinary Heritage, Fine Art Photography, Heirloom Recipes, Clay Pot Cooking, Firewood Hearth, Sri Lanka Culinary Art, Janaka Chathuranga, Ruu Arts">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/exhibition-culinary.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <!-- ── 0. NAVIGATION BAR ─────────────────────────────────── -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="navbar__logo" aria-label="Ruu Arts Home">
+      <img src="logo.png" alt="Ruu Arts Logo" width="120" height="40">
+    </a>
+    <nav aria-label="Main Navigation">
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="about.html">About Me</a></li>
+        <li class="dropdown">
+          <a href="portfolio.html">Portfolio</a>
+          <ul class="dropdown-menu">
+            <li><a href="portfolio.html#photography">Photography</a></li>
+            <li><a href="portfolio.html#videography">Videography</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="services.html#photography">Photography</a></li>
+            <li><a href="services.html#videography">Videography</a></li>
+            <li><a href="services.html#editing">Editing</a></li>
+          </ul>
+        </li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ── MOBILE NAVIGATION OVERLAY ─────────────────────────── -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <a href="about.html">About Me</a>
+    <div class="mobile-dropdown">
+      <a href="portfolio.html">Portfolio</a>
+      <div class="mobile-dropdown-menu">
+        <a href="portfolio.html#photography">Photography</a>
+        <a href="portfolio.html#videography">Videography</a>
+      </div>
+    </div>
+    <div class="mobile-dropdown">
+      <a href="services.html">Services</a>
+      <div class="mobile-dropdown-menu">
+        <a href="services.html#photography">Photography</a>
+        <a href="services.html#videography">Videography</a>
+        <a href="services.html#editing">Editing</a>
+      </div>
+    </div>
+    <a href="blog.html">Blog</a>
+    <a href="store.html">Store</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <main>
+    <!-- ── 1. HERO SECTION (Split Editorial Layout) ──────────── -->
+    <section class="culinary-hero" aria-label="Exhibition Introduction">
+      <div class="culinary-hero__inner">
+        <div class="culinary-hero__content">
+          <div class="culinary-hero__badge">Fine Art Culinary Exhibition &bull; Heirloom Archive</div>
+          <h1 class="culinary-hero__title">Traditional Culinary Heritage</h1>
+          <p class="culinary-hero__subtitle">An Authentic Portrait of Heirloom Recipes, Artisanal Flavors, and Culinary Culture</p>
+          <p class="culinary-hero__desc">
+            The Traditional Culinary Heritage exhibition is a visual celebration of identity, memory, and cultural preservation captured through fine art photography and storytelling. Food is more than sustenance; it is a living vessel of history, tradition, and community. This exhibition invites viewers on a sensory visual journey that documents ancient cooking techniques, indigenous ingredients, and time-honored family recipes passed down through generations. By focusing on the raw beauty of artisanal culinary craftsmanship, the showcase captures the soulful connection between people, land, and the food that brings communities together.
+          </p>
+          <div class="culinary-hero__actions">
+            <a href="#series" class="btn-culinary-primary">Explore The Collections</a>
+            <a href="contact.html" class="btn-culinary-secondary">Inquire for Archival Prints</a>
+          </div>
+        </div>
+
+        <div class="culinary-hero__visual">
+          <div class="culinary-hero__frame">
+            <img src="assets/images/exhibitions/culinary/hero-cover.jpg" alt="Traditional Culinary Heritage Signature Assembly" width="1920" height="1280">
+            <div class="culinary-hero__caption-badge">
+              <span class="culinary-hero__caption-tag">Curated Archive</span>
+              <span class="culinary-hero__caption-meta">Fine Art Photography by Janaka Chathuranga</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2. TECHNICAL SPECIFICATIONS RIBBON BAR ───────────── -->
+    <section class="culinary-ribbon" aria-label="Curatorial Pillars">
+      <div class="culinary-ribbon__inner">
+        <div class="culinary-ribbon__item">
+          <span class="culinary-ribbon__num">01 / TECHNIQUE</span>
+          <h3 class="culinary-ribbon__title">Clay Pot Alchemy</h3>
+          <p class="culinary-ribbon__detail">Earthen porosity &amp; gentle alkaline heat convection</p>
+        </div>
+        <div class="culinary-ribbon__item">
+          <span class="culinary-ribbon__num">02 / ELEMENT</span>
+          <h3 class="culinary-ribbon__title">Firewood Hearth</h3>
+          <p class="culinary-ribbon__detail">Charcoal ember infusion &amp; natural woodsmoke aromatics</p>
+        </div>
+        <div class="culinary-ribbon__item">
+          <span class="culinary-ribbon__num">03 / BOTANICALS</span>
+          <h3 class="culinary-ribbon__title">Hand-Ground Spices</h3>
+          <p class="culinary-ribbon__detail">Granite pestle milling releasing raw essential oils</p>
+        </div>
+        <div class="culinary-ribbon__item">
+          <span class="culinary-ribbon__num">04 / ARCHIVE</span>
+          <h3 class="culinary-ribbon__title">Heirloom Varieties</h3>
+          <p class="culinary-ribbon__detail">Indigenous red rice &amp; generational family recipes</p>
+        </div>
+        <div class="culinary-ribbon__item">
+          <span class="culinary-ribbon__num">05 / MEDIUM</span>
+          <h3 class="culinary-ribbon__title">Archival Canvas</h3>
+          <p class="culinary-ribbon__detail">Museum-grade textured rag with 100-year pigment fidelity</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. VISUAL AESTHETIC SPLIT SECTION ────────────────── -->
+    <section class="culinary-stories" aria-label="Visual Narrative and Photographic Philosophy">
+      <div class="culinary-stories__inner">
+        <div class="culinary-stories__text">
+          <span class="culinary-section-tag">Visual Aesthetic &amp; Technique</span>
+          <h2 class="culinary-stories__heading">Elevating Rustic Cooking Into Visual Fine Art</h2>
+          <p class="culinary-stories__p">
+            Through careful composition, natural ambient lighting, and rich textural depth, each photograph in this series elevates rustic cooking into visual fine art. The imagery captures the tactile elegance of hand-ground spices, clay pot slow-cooking, firewood hearths, and handcrafted brass utensils. Rather than idealized food styling, the focus remains on authenticity—highlighting the weathered hands of elders, the steam rising from traditional boiling cauldrons, and the vibrant pigments of fresh organic produce. Every frame preserves a moment of living history, capturing the delicate harmony of texture, light, and cultural pride.
+          </p>
+
+          <ul class="culinary-checklist">
+            <li>
+              <span class="culinary-checklist__icon">&#10003;</span>
+              <div>
+                <strong>Natural Ambient Hearth Lighting:</strong>
+                Preserving genuine wood-fire glow and soot-stained shadows without artificial flash intrusion.
+              </div>
+            </li>
+            <li>
+              <span class="culinary-checklist__icon">&#10003;</span>
+              <div>
+                <strong>Raw Earthen Textures &amp; Patinas:</strong>
+                Documenting porous terracotta, burnished brass cauldrons, and hand-carved coconut shell spoons.
+              </div>
+            </li>
+            <li>
+              <span class="culinary-checklist__icon">&#10003;</span>
+              <div>
+                <strong>Generational Human Memory:</strong>
+                Honoring the weathered fingers, quiet concentration, and culinary intuition of village matriarchs.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="culinary-stories__gallery">
+          <!-- Study I -->
+          <article class="culinary-study-card" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-05-img-0037.jpg', 'Study I: The Hands of the Elder — Generational Preparation &amp; Dough Kneading')">
+            <div class="culinary-study-card__img-wrap">
+              <img src="assets/images/exhibitions/culinary/culinary-05-img-0037.jpg" alt="Hands of the elder kneading dough" width="1200" height="1800" loading="lazy">
+            </div>
+            <div class="culinary-study-card__info">
+              <div class="culinary-study-card__meta">
+                <h4>The Hands of the Elder</h4>
+                <p>Generational Sustenance &bull; Tactile Grace</p>
+              </div>
+              <span class="culinary-study-card__zoom-hint">Zoom &plus;</span>
+            </div>
+          </article>
+
+          <!-- Study II -->
+          <article class="culinary-study-card" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-01-ai-edit-4.jpg', 'Study II: Clay Pot Alchemy — Slow Heat Convection in Porous Terracotta')">
+            <div class="culinary-study-card__img-wrap">
+              <img src="assets/images/exhibitions/culinary/culinary-01-ai-edit-4.jpg" alt="Clay pot earthenware slow cooking" width="848" height="1264" loading="lazy">
+            </div>
+            <div class="culinary-study-card__info">
+              <div class="culinary-study-card__meta">
+                <h4>Clay Pot Alchemy</h4>
+                <p>Earthen Vessel &bull; Slow Convection</p>
+              </div>
+              <span class="culinary-study-card__zoom-hint">Zoom &plus;</span>
+            </div>
+          </article>
+
+          <!-- Study III -->
+          <article class="culinary-study-card" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-08-img-3395.jpg', 'Study III: Sacred Flame &amp; Hearth Vapor — Atmospheric Natural Lighting')">
+            <div class="culinary-study-card__img-wrap">
+              <img src="assets/images/exhibitions/culinary/culinary-08-img-3395.jpg" alt="Sacred flame and hearth vapor in village kitchen" width="1200" height="1800" loading="lazy">
+            </div>
+            <div class="culinary-study-card__info">
+              <div class="culinary-study-card__meta">
+                <h4>Sacred Flame &amp; Vapor</h4>
+                <p>Atmospheric Ambient Illumination</p>
+              </div>
+              <span class="culinary-study-card__zoom-hint">Zoom &plus;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. THREE CURATED THEMATIC COLLECTIONS ────────────── -->
+    <section class="culinary-series-section" id="series" aria-label="Curated Thematic Series">
+      <div class="culinary-series-section__inner">
+        <header class="culinary-series-section__header">
+          <span class="culinary-section-tag">Exhibition Structure</span>
+          <h2>Three Compelling Thematic Collections</h2>
+          <p>
+            The exhibition is structured across three compelling thematic collections, guiding viewers through intimate domestic hearths, vibrant organic ingredients, and the devoted guardians who sustain living culinary traditions.
+          </p>
+        </header>
+
+        <div class="culinary-series-grid">
+          <!-- Series 1 -->
+          <article class="culinary-series-card" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-06-img-0040.jpg', 'Series 01: Heirloom Kitchens &amp; Firewood Hearth — Slow Boiling Cauldrons over Embers')">
+            <div class="culinary-series-card__media">
+              <img src="assets/images/exhibitions/culinary/culinary-06-img-0040.jpg" alt="Heirloom Kitchens &amp; Firewood Hearth" width="1800" height="1200" loading="lazy">
+              <span class="culinary-series-card__tag">Collection I</span>
+            </div>
+            <div class="culinary-series-card__body">
+              <h3 class="culinary-series-card__title">Heirloom Kitchens &amp; Firewood Hearth</h3>
+              <p class="culinary-series-card__desc">
+                Explores the intimate atmosphere of traditional homes, focusing on ancient charcoal and wood-fire cooking methods that impart rich, distinctive flavors.
+              </p>
+              <div class="culinary-series-card__footer">
+                <span>Clay Stoves &bull; Charcoal Embers</span>
+                <span>View Plates &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Series 2 -->
+          <article class="culinary-series-card" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-03-ai-edit-7.jpg', 'Series 02: Artisanal Ingredients &amp; Earthy Textures — Macro Geometry of Raw Botanical Spices')">
+            <div class="culinary-series-card__media">
+              <img src="assets/images/exhibitions/culinary/culinary-03-ai-edit-7.jpg" alt="Artisanal Ingredients &amp; Earthy Textures" width="1536" height="1024" loading="lazy">
+              <span class="culinary-series-card__tag">Collection II</span>
+            </div>
+            <div class="culinary-series-card__body">
+              <h3 class="culinary-series-card__title">Artisanal Ingredients &amp; Earthy Textures</h3>
+              <p class="culinary-series-card__desc">
+                Highlights close-up macro shots of indigenous grains, hand-crushed spices, and raw ingredients, emphasizing their natural geometry and rich color palettes.
+              </p>
+              <div class="culinary-series-card__footer">
+                <span>Macro Botanicals &bull; Rich Palettes</span>
+                <span>View Plates &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Series 3 -->
+          <article class="culinary-series-card" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-07-img-0094.jpg', 'Series 03: The Hands That Feed Us — Reverent Portrait of Village Cooks and Artisans')">
+            <div class="culinary-series-card__media">
+              <img src="assets/images/exhibitions/culinary/culinary-07-img-0094.jpg" alt="The Hands That Feed Us" width="1800" height="1200" loading="lazy">
+              <span class="culinary-series-card__tag">Collection III</span>
+            </div>
+            <div class="culinary-series-card__body">
+              <h3 class="culinary-series-card__title">The Hands That Feed Us</h3>
+              <p class="culinary-series-card__desc">
+                Serves as a portrait series honoring local farmers, traditional cooks, and artisans whose dedication keeps these irreplaceable culinary legacies alive in a fast-paced modern world.
+              </p>
+              <div class="culinary-series-card__footer">
+                <span>Living Guardians &bull; Elder Legacy</span>
+                <span>View Plates &rarr;</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. COMPLETE MUSEUM EXHIBITION GALLERY ────────────── -->
+    <section class="culinary-gallery-section" id="gallery" aria-label="Exhibition Gallery Plates">
+      <div class="culinary-gallery-section__inner">
+        <header class="culinary-gallery-section__header">
+          <div class="culinary-gallery-section__title">
+            <span class="culinary-section-tag">Complete Collection</span>
+            <h2>Museum Exhibition Gallery</h2>
+          </div>
+          <p style="font-family: var(--ff-body, 'Inter', sans-serif); font-size: 0.85rem; color: var(--clr-culinary-amber); text-transform: uppercase; letter-spacing: 2px;">
+            10 Curated Archival Plates
+          </p>
+        </header>
+
+        <div class="culinary-gallery-grid">
+          <!-- Plate 01: Hero Cover Masterwork -->
+          <article class="culinary-plate culinary-plate--span-8" onclick="openLightbox('assets/images/exhibitions/culinary/hero-cover.jpg', 'Plate 01: The Heirloom Feast — Complete Sri Lankan Village Culinary Assembly')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/hero-cover.jpg" alt="The Heirloom Feast culinary assembly" width="1920" height="1280" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 01</span>
+                <span class="culinary-plate__series-tag">Signature Masterwork</span>
+              </div>
+              <h3 class="culinary-plate__title">The Heirloom Assembly</h3>
+              <p class="culinary-plate__specs">Complete Traditional Table &bull; Natural Ambient Daylight &bull; Archival Rag</p>
+            </div>
+          </article>
+
+          <!-- Plate 02: Hands of the Elder -->
+          <article class="culinary-plate culinary-plate--span-4" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-05-img-0037.jpg', 'Plate 02: The Hands of the Elder — Kneading Generational Sustenance')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-05-img-0037.jpg" alt="Weathered hands of elder kneading dough" width="1200" height="1800" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 02</span>
+                <span class="culinary-plate__series-tag">The Hands That Feed Us</span>
+              </div>
+              <h3 class="culinary-plate__title">The Hands of the Elder</h3>
+              <p class="culinary-plate__specs">Macro Detail &bull; Canon EOS 650D &bull; Living Heritage</p>
+            </div>
+          </article>
+
+          <!-- Plate 03: Boiling Cauldrons -->
+          <article class="culinary-plate culinary-plate--span-6" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-06-img-0040.jpg', 'Plate 03: The Simmering Hearth — Slow Firewood Infusion &amp; Boiling Cauldrons')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-06-img-0040.jpg" alt="Boiling cauldrons on firewood hearth" width="1800" height="1200" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 03</span>
+                <span class="culinary-plate__series-tag">Heirloom Kitchens</span>
+              </div>
+              <h3 class="culinary-plate__title">The Simmering Hearth</h3>
+              <p class="culinary-plate__specs">Ember Thermodynamics &bull; Traditional Boiling Cauldron</p>
+            </div>
+          </article>
+
+          <!-- Plate 04: Earthen Terracotta -->
+          <article class="culinary-plate culinary-plate--span-6" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-01-ai-edit-4.jpg', 'Plate 04: Earthen Terracotta — Clay Vessel Thermal Heat Equilibrium')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-01-ai-edit-4.jpg" alt="Clay vessel thermal balance and texture" width="848" height="1264" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 04</span>
+                <span class="culinary-plate__series-tag">Artisanal Craft</span>
+              </div>
+              <h3 class="culinary-plate__title">Earthen Terracotta</h3>
+              <p class="culinary-plate__specs">Porous Clay Micro-Texture &bull; Slow Alkaline Stewing</p>
+            </div>
+          </article>
+
+          <!-- Plate 05: Spiced Symphony -->
+          <article class="culinary-plate culinary-plate--span-4" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-02-ai-edit.jpg', 'Plate 05: Spiced Symphony — Curated Heritage Flavors &amp; Village Spices')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-02-ai-edit.jpg" alt="Spiced village dish preparation" width="1494" height="1052" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 05</span>
+                <span class="culinary-plate__series-tag">Heirloom Flavors</span>
+              </div>
+              <h3 class="culinary-plate__title">Spiced Symphony</h3>
+              <p class="culinary-plate__specs">Curated Village Spices &bull; Natural Rich Depth</p>
+            </div>
+          </article>
+
+          <!-- Plate 06: Vibrant Pigments -->
+          <article class="culinary-plate culinary-plate--span-4" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-03-ai-edit-7.jpg', 'Plate 06: Vibrant Pigments — Fresh Harvested Spices &amp; Raw Roots')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-03-ai-edit-7.jpg" alt="Vibrant botanical pigments of fresh spices" width="1536" height="1024" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 06</span>
+                <span class="culinary-plate__series-tag">Artisanal Ingredients</span>
+              </div>
+              <h3 class="culinary-plate__title">Vibrant Pigments</h3>
+              <p class="culinary-plate__specs">Raw Botanical Geometry &bull; Sun-Dried Turmeric &amp; Chili</p>
+            </div>
+          </article>
+
+          <!-- Plate 07: Golden Harvest -->
+          <article class="culinary-plate culinary-plate--span-4" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-04-img.jpg', 'Plate 07: Golden Harvest — Indigenous Grains and Hearth Flatbread')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-04-img.jpg" alt="Indigenous grains and hearth roti" width="1600" height="1066" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 07</span>
+                <span class="culinary-plate__series-tag">Heirloom Varieties</span>
+              </div>
+              <h3 class="culinary-plate__title">Golden Harvest</h3>
+              <p class="culinary-plate__specs">Indigenous Grain Milling &bull; Warm Hearth Texture</p>
+            </div>
+          </article>
+
+          <!-- Plate 08: Hearthside Vigil -->
+          <article class="culinary-plate culinary-plate--span-6" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-07-img-0094.jpg', 'Plate 08: Hearthside Vigil — The Master of the Wood Flame')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-07-img-0094.jpg" alt="Hearthside vigil by the master of the flame" width="1800" height="1200" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 08</span>
+                <span class="culinary-plate__series-tag">The Hands That Feed Us</span>
+              </div>
+              <h3 class="culinary-plate__title">Hearthside Vigil</h3>
+              <p class="culinary-plate__specs">Charcoal Hearth &bull; Canon RAW Capture &bull; Ambient Glow</p>
+            </div>
+          </article>
+
+          <!-- Plate 09: Rising Vapor -->
+          <article class="culinary-plate culinary-plate--span-6" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-08-img-3395.jpg', 'Plate 09: Rising Vapor — Atmospheric Hearth Illumination')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-08-img-3395.jpg" alt="Rising vapor from traditional hearth cooking" width="1200" height="1800" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 09</span>
+                <span class="culinary-plate__series-tag">Heirloom Kitchens</span>
+              </div>
+              <h3 class="culinary-plate__title">Rising Vapor</h3>
+              <p class="culinary-plate__specs">Atmospheric Steam &bull; Chiaroscuro Natural Lighting</p>
+            </div>
+          </article>
+
+          <!-- Plate 10: Artisanal Alchemy -->
+          <article class="culinary-plate culinary-plate--span-12" onclick="openLightbox('assets/images/exhibitions/culinary/culinary-09-edit-9-44.jpg', 'Plate 10: Artisanal Alchemy — Hand-Ground Masalas &amp; Granite Pestle')">
+            <div class="culinary-plate__img-box">
+              <img src="assets/images/exhibitions/culinary/culinary-09-edit-9-44.jpg" alt="Hand-ground masalas and granite pestle" width="1264" height="842" loading="lazy">
+            </div>
+            <div class="culinary-plate__overlay">
+              <div class="culinary-plate__badge-row">
+                <span class="culinary-plate__num">PLATE 10</span>
+                <span class="culinary-plate__series-tag">Artisanal Ingredients</span>
+              </div>
+              <h3 class="culinary-plate__title">Artisanal Alchemy</h3>
+              <p class="culinary-plate__specs">Granite Grinding Stone (Miris Gala) &bull; Ancient Botanical Seasonings &bull; Pure Spice Extracts</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6. CRAFTSMANSHIP & CULINARY SCIENCE PILLARS ───────── -->
+    <section class="culinary-pillars-section" aria-label="Craftsmanship and Cultural Science">
+      <div class="culinary-pillars-section__inner">
+        <div class="culinary-pillars-grid">
+          <!-- Pillar 1 -->
+          <div class="culinary-pillar-card">
+            <div class="culinary-pillar-card__icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <span class="culinary-pillar-card__num">PILLAR 01</span>
+            <h3 class="culinary-pillar-card__title">Clay Pot Micro-Porosity</h3>
+            <p class="culinary-pillar-card__desc">
+              Porous unglazed earthenware breathes during cooking, regulating moisture loss and neutralizing food acidity through natural alkaline minerals embedded in raw clay.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="culinary-pillar-card">
+            <div class="culinary-pillar-card__icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+              </svg>
+            </div>
+            <span class="culinary-pillar-card__num">PILLAR 02</span>
+            <h3 class="culinary-pillar-card__title">Wood-Fire Thermodynamics</h3>
+            <p class="culinary-pillar-card__desc">
+              Slow charcoal ember heat imparts gentle thermal convection without scorching delicate aromatics, releasing lignin and woodsmoke phenolics for unparalleled flavor depth.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="culinary-pillar-card">
+            <div class="culinary-pillar-card__icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m4.93 4.93 4.24 4.24m5.66 5.66 4.24 4.24M19.07 4.93l-4.24 4.24m-5.66 5.66-4.24 4.24"/>
+              </svg>
+            </div>
+            <span class="culinary-pillar-card__num">PILLAR 03</span>
+            <h3 class="culinary-pillar-card__title">Macro Pigment Fidelity</h3>
+            <p class="culinary-pillar-card__desc">
+              High-resolution optical capture reveals the crystalline topography of sun-dried sea salt, cracked peppercorns, and freshly ground cinnamon quills with painterly texture.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="culinary-pillar-card">
+            <div class="culinary-pillar-card__icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/>
+              </svg>
+            </div>
+            <span class="culinary-pillar-card__num">PILLAR 04</span>
+            <h3 class="culinary-pillar-card__title">Authentic Field Lighting</h3>
+            <p class="culinary-pillar-card__desc">
+              Captured entirely under natural morning window light and warm hearth luminescence, honoring the unvarnished truth of living kitchens without commercial artifice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. CURATORIAL PHILOSOPHY BLOCK ────────────────────── -->
+    <section class="culinary-quote-section" aria-label="Curator Statement">
+      <div class="culinary-quote-section__inner">
+        <blockquote class="culinary-quote-text">
+          &ldquo;Food is a living vessel of memory, land, and human devotion. When we capture the rising vapor over an earthen pot or the weathered lines on an elder cook&rsquo;s hands, we are not merely documenting a meal&mdash;we are safeguarding an irreplaceable ancestral soul.&rdquo;
+        </blockquote>
+        <div class="culinary-quote-author">Janaka Chathuranga</div>
+        <div class="culinary-quote-role">Curator &amp; Fine Art Photographer &bull; Ruu Arts</div>
+      </div>
+    </section>
+
+    <!-- ── 8. GALLERY STANDARDS & CTA BAR ────────────────────── -->
+    <section class="culinary-cta-bar" aria-label="Gallery Standards and Collector Acquisitions">
+      <div class="culinary-cta-bar__inner">
+        <div class="culinary-cta-bar__text">
+          <h3>Gallery Standards &amp; Interactive Experience</h3>
+          <p>
+            Printed on museum-grade textured archival canvas and high-definition fine art paper, each piece offers exceptional depth and color fidelity, evoking the warm, rustic atmosphere of traditional kitchens. Beyond the visual artwork, the exhibition page integrates interactive audio-visual elements, including ambient kitchen field recordings and step-by-step documentation of rare heirloom preparation methods. This immersive presentation ensures that the intangible cultural heritage of traditional cuisine is not only viewed but deeply felt, preserved, and celebrated for generations to come.
+          </p>
+        </div>
+
+        <div class="culinary-cta-bar__actions">
+          <a href="contact.html" class="btn-culinary-cta-terracotta">Inquire for Archival Prints</a>
+          <a href="https://wa.me/+94713991194" target="_blank" rel="noopener noreferrer" class="btn-culinary-cta-outline">WhatsApp Direct Consultation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── 9. FULL-SCREEN LIGHTBOX MODAL ─────────────────────── -->
+  <div class="culinary-lightbox" id="culinaryLightbox" onclick="closeLightbox(event)">
+    <button type="button" class="culinary-lightbox__close" onclick="closeLightbox(event)" aria-label="Close Lightbox">&times;</button>
+    <div class="culinary-lightbox__content" onclick="event.stopPropagation()">
+      <img src="" alt="" class="culinary-lightbox__img" id="lightboxImg">
+      <p class="culinary-lightbox__caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- ── 10. GLOBAL FOOTER ─────────────────────────────────── -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="footer__brand-logo"><img src="logo.png" alt="Ruu Arts" width="100" height="33"></a>
+        <p class="footer__brand-tagline">An innovative visual art and photography practice based in Sri Lanka, merging graphic design, fine art photography, and cinematic storytelling.</p>
+        <p class="footer__copyright">&copy; 2020&ndash;2026 Ruu Arts. All rights reserved.</p>
+      </div>
+
+      <div class="footer__nav">
+        <h3 class="footer__heading">Navigate</h3>
+        <ul class="footer__links">
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__contact">
+        <h3 class="footer__heading">Get in Touch</h3>
+        <p class="footer__contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:janakachathuranga1122@gmail.com" style="color: inherit; text-decoration: none;">janakachathuranga1122@gmail.com</a>
+        </p>
+        <p class="footer__contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="https://wa.me/+94713991194" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">+94 71 399 1194</a>
+        </p>
+        <div class="footer__social">
+          <a href="https://www.youtube.com/@JanakaChathuranga-i1o7z" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://stock.adobe.com/lk/contributor/213615641/Janaka" aria-label="Adobe Stock" target="_blank" rel="noopener noreferrer" title="Adobe Stock: Curated Digital Assets"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M13.9 11.2h3.5v1.8h-3.5v-1.8zm-9.3 0h3.5v1.8H4.6v-1.8zm14.8-8.2H4.6C3.2 3 2 4.2 2 5.6v12.8C2 19.8 3.2 21 4.6 21h14.8c1.4 0 2.6-1.2 2.6-2.6V5.6c0-1.4-1.2-2.6-2.6-2.6zM9.8 17.5H7.7l-.8-2.2H4.5l-.7 2.2H1.7L4.4 9h2.6l2.8 8.5zm1.9-8.5h4.8c2.2 0 3.7 1.4 3.7 3.5 0 2.2-1.6 3.6-3.8 3.6h-2.6v1.4h-2.1V9zm-5.6 4.6h2.2l-1.1-3.4-1.1 3.4z"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=100080649726244" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://www.instagram.com/janakachathuranga1122" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="https://www.linkedin.com/in/janaka-chathuranga-8a8b1323b" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+          <a href="https://www.behance.net/janakachathur3" aria-label="Behance" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M16.969 16.927a2.56 2.56 0 0 0 1.901.677a2.5 2.5 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.1 5.1 0 0 1-1.9 2.896a5.3 5.3 0 0 1-3.091.88a5.8 5.8 0 0 1-2.284-.433a4.9 4.9 0 0 1-1.723-1.211a5.7 5.7 0 0 1-1.08-1.874a7 7 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.31 5.31 0 0 1 5.088-3.604a4.9 4.9 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187M6.947 4.084a8 8 0 0 1 1.928.198a4.3 4.3 0 0 1 1.49.638c.418.303.748.711.958 1.182c.241.579.357 1.203.341 1.83a3.5 3.5 0 0 1-.506 1.961a3.7 3.7 0 0 1-1.503 1.287a3.6 3.6 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.6 4.6 0 0 1-.423 2.032a3.95 3.95 0 0 1-1.163 1.413a5.1 5.1 0 0 1-1.683.807a7 7 0 0 1-1.928.259H0V4.084zm-.235 12.9q.464.006.916-.099a2.2 2.2 0 0 0 .766-.332c.228-.158.411-.371.534-.619c.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715a2.62 2.62 0 0 0-1.696-.505h-3.54v4.279zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619a2.34 2.34 0 0 0-1.163.259a2.5 2.5 0 0 0-.738.62a2.4 2.4 0 0 0-.396.792q-.111.36-.137.734h4.769a3.24 3.24 0 0 0-.679-1.785zm-13.813-.648a2.25 2.25 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.9 1.9 0 0 0-.178-.891a1.3 1.3 0 0 0-.495-.533a1.85 1.85 0 0 0-.711-.274a4 4 0 0 0-.835-.073H3.241v3.631h3.293zM21.62 5.122h-5.976v1.527h5.976z"/></svg></a>
+          <a href="https://www.shutterstock.com/g/Ruu%2BArts%2BGraphic" aria-label="Shutterstock" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M9.839 18.761h5.313a1.53 1.53 0 0 0 1.527-1.528v-5.76h5.237v5.76A6.767 6.767 0 0 1 15.152 24H9.839zM14.16 5.237H8.85a1.53 1.53 0 0 0-1.53 1.527v5.761H2.085V6.764A6.763 6.763 0 0 1 8.85 0h5.31z"/></svg></a>
+          <a href="https://www.dreamstime.com/janakachathurang_info" aria-label="Dreamstime" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M21.532 5.153C16.952-1.604 7.118-.402 2.764 4.628C.586 7.105-.241 10.558.059 13.711c.3 2.478 1.201 4.73 2.478 6.231c3.378 4.13 9.234 4.58 13.063 1.953c5.405-3.755 5.03-9.834 2.102-13.214c-5.255-6.006-14.264-.075-10.885 6.757c.825 1.65 2.7 2.552 4.429 2.552c2.402 0 4.279-2.852 3.153-4.579c-1.126-1.802-3.078 0-2.253 1.35c.676 1.052-.75 1.653-1.35 1.503c-1.577-.376-2.329-2.553-1.802-4.354c.45-1.577 2.1-2.628 3.678-2.553c2.177.15 4.58 1.877 4.354 5.63c-.525 6.082-8.484 7.208-11.636 2.853c-4.955-6.982.9-16.366 9.835-13.513c4.58 1.5 7.958 6.907 5.855 12.688c-.825 2.177-1.275 3.002-1.35 3.754c-.377 2.777 8.408-5.856 1.8-15.617z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <span class="footer__bottom-text" style="font-family: 'Inter', sans-serif; font-size: 0.75rem; color: rgba(250,247,242,0.4);">&copy; 2020&ndash;2026 Ruu Arts</span>
+      </div>
+      <p class="footer__developer-credit">
+        Made by <a href="mailto:tharaka9786@gmail.com">L.P.N Tharaka</a> &bull; <a href="mailto:tharaka9786@gmail.com">tharaka9786@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── 11. SCRIPTS ───────────────────────────────────────── -->
+  <script type="module" src="js/main.js"></script>
+
+  <script>
+    // Lightbox modal logic
+    const lightbox = document.getElementById('culinaryLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    window.openLightbox = function(src, caption) {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeLightbox = function(e) {
+      if (e) e.stopPropagation();
+      if (!lightbox) return;
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (lightboxImg) lightboxImg.src = '';
+      }, 300);
+    };
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

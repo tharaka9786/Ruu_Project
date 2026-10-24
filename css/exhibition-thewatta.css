@@ -1,0 +1,872 @@
+/* css/exhibition-thewatta.css — Thewatta Church Architecture Exhibition & HDR Guide */
+
+:root {
+  --clr-heritage-cream: #F9F6F0;
+  --clr-heritage-stone: #F0ECE1;
+  --clr-heritage-wine: #48121A;
+  --clr-heritage-wine-dark: #320A10;
+  --clr-heritage-wine-light: #5E1A24;
+  --clr-heritage-gold: #BCB70C;
+  --clr-heritage-text-dark: #1E1B18;
+  --clr-heritage-muted: #6B645C;
+  --clr-heritage-charcoal: #0E1012;
+}
+
+/* ─── 0. NAVBAR VISIBILITY FIX (Initial Load on Light Hero) ────── */
+/* Because the hero has a light stone/cream background, ensure the navbar
+   has its dark translucent background immediately upon page load so the white
+   logo and cream navigation links remain clearly visible without waiting for scroll. */
+.navbar {
+  background-color: rgba(9, 10, 10, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 236, 195, 0.12);
+}
+
+.navbar .navbar__links a {
+  color: var(--clr-cream, #FFECC3);
+}
+
+.navbar .navbar__links a:hover {
+  color: var(--clr-gold, #BCB70C);
+}
+
+/* ─── 1. HERO SECTION (Split Editorial Layout inspired by sample.jpg) ─ */
+.thewatta-hero {
+  background-color: var(--clr-heritage-cream);
+  min-height: 92vh;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  padding-top: 96px; /* offset fixed navbar with generous luxury breathing room */
+}
+
+.thewatta-hero__inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+}
+
+.thewatta-hero__content {
+  padding: clamp(3rem, 6vw, 6rem) clamp(2rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.thewatta-hero__eyebrow {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--clr-heritage-wine);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thewatta-hero__eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--clr-heritage-wine);
+}
+
+.thewatta-hero__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  font-weight: 400;
+  color: var(--clr-heritage-text-dark);
+  line-height: 1.08;
+  margin-bottom: 1rem;
+  letter-spacing: -0.5px;
+}
+
+.thewatta-hero__subtitle {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--clr-heritage-wine);
+  margin-bottom: 1.75rem;
+  line-height: 1.35;
+}
+
+.thewatta-hero__desc {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--clr-heritage-muted);
+  max-width: 540px;
+  margin-bottom: 2.5rem;
+}
+
+.thewatta-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.btn-heritage-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--clr-heritage-wine);
+  color: #FFFFFF;
+  padding: 1.05rem 2.2rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border-radius: var(--radius-sm, 2px);
+  transition: all 0.35s ease;
+  border: 1px solid var(--clr-heritage-wine);
+}
+
+.btn-heritage-primary:hover {
+  background-color: var(--clr-heritage-wine-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(72, 18, 26, 0.25);
+}
+
+.btn-heritage-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--clr-heritage-wine);
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  padding: 1.05rem 1.5rem;
+  border-bottom: 1px solid rgba(72, 18, 26, 0.3);
+  transition: all 0.3s;
+}
+
+.btn-heritage-secondary:hover {
+  border-color: var(--clr-heritage-wine);
+  color: var(--clr-heritage-wine-dark);
+  gap: 0.9rem;
+}
+
+.thewatta-hero__visual {
+  position: relative;
+  height: 100%;
+  min-height: 550px;
+  overflow: hidden;
+}
+
+.thewatta-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+/* Gradient fade to seamlessly blend with left content as in sample.jpg */
+.thewatta-hero__visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--clr-heritage-cream) 0%,
+    rgba(249, 246, 240, 0.6) 12%,
+    rgba(249, 246, 240, 0) 35%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── 2. HISTORIC MILESTONES RIBBON BAR (inspired by sample.jpg) ─ */
+.heritage-ribbon-bar {
+  background-color: var(--clr-heritage-wine);
+  color: #FFFFFF;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.heritage-ribbon-bar__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+}
+
+.heritage-ribbon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 0.5rem 0.75rem;
+}
+
+.heritage-ribbon-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.heritage-ribbon-item__icon {
+  margin-bottom: 0.5rem;
+  opacity: 0.85;
+}
+
+.heritage-ribbon-item__year {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--clr-gold, #BCB70C);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.heritage-ribbon-item__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+/* ─── 3. ARCHITECTURAL STORIES SECTION (inspired by sample.jpg) ── */
+.arch-stories-section {
+  background-color: var(--clr-heritage-cream);
+  padding: clamp(4rem, 7vw, 7rem) 0;
+  border-bottom: 1px solid rgba(72, 18, 26, 0.1);
+}
+
+.arch-stories__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.arch-stories__left {
+  display: flex;
+  flex-direction: column;
+}
+
+.arch-stories__eyebrow {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--clr-heritage-wine);
+  margin-bottom: 0.75rem;
+}
+
+.arch-stories__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  color: var(--clr-heritage-text-dark);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.arch-stories__desc {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--clr-heritage-muted);
+  margin-bottom: 1.25rem;
+}
+
+.arch-stories__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--clr-heritage-wine);
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  margin-top: 1rem;
+  transition: all 0.3s;
+}
+
+.arch-stories__link:hover {
+  gap: 0.8rem;
+  color: var(--clr-heritage-wine-dark);
+}
+
+.arch-stories__gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.arch-stories__card {
+  position: relative;
+  aspect-ratio: 3/4.5;
+  border-radius: var(--radius-sm, 2px);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.arch-stories__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(72, 18, 26, 0.18);
+}
+
+.arch-stories__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.arch-stories__card:hover img {
+  transform: scale(1.05);
+}
+
+/* ─── 4. MAIN EDITORIAL ARTICLE & HDR IMAGE FLOW ──────────────── */
+.hdr-article-section {
+  background-color: #FFFFFF;
+  padding: clamp(4rem, 7vw, 7rem) 0;
+}
+
+.hdr-article__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.hdr-article__intro-block {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.hdr-article__intro-lead {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  line-height: 1.5;
+  color: var(--clr-heritage-text-dark);
+  font-weight: 400;
+  max-width: 820px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Editorial Block styling */
+.hdr-block {
+  margin-bottom: 4rem;
+}
+
+.hdr-block__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-weight: 400;
+  color: var(--clr-heritage-wine);
+  margin-bottom: 1.25rem;
+  line-height: 1.2;
+}
+
+.hdr-block__subtitle {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--clr-heritage-text-dark);
+  margin: 2rem 0 1rem;
+}
+
+.hdr-block p {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #383431;
+  margin-bottom: 1.25rem;
+}
+
+/* Compromise / Callout Box */
+.hdr-callout-box {
+  background-color: var(--clr-heritage-cream);
+  border-left: 3px solid var(--clr-heritage-wine);
+  padding: 1.5rem 2rem;
+  margin: 1.75rem 0;
+  border-radius: 0 var(--radius-sm, 2px) var(--radius-sm, 2px) 0;
+}
+
+.hdr-callout-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.hdr-callout-box li {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #2D2926;
+  margin-bottom: 0.5rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.hdr-callout-box li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--clr-heritage-wine);
+  font-weight: 700;
+}
+
+/* Specification / Technical steps list */
+.hdr-specs-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hdr-specs-item {
+  background: var(--clr-heritage-cream);
+  border: 1px solid rgba(72, 18, 26, 0.08);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-sm, 2px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hdr-specs-item strong {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.9rem;
+  color: var(--clr-heritage-wine);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hdr-specs-item span {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #4A4643;
+}
+
+/* ─── 5. MUSEUM-GRADE HDR PLATE FIGURE ────────────────────────── */
+.hdr-plate-figure {
+  margin: 3.5rem 0;
+  position: relative;
+}
+
+.hdr-plate-frame {
+  position: relative;
+  background-color: #0A0A0A;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-sm, 2px);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.hdr-plate-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hdr-plate-frame:hover img {
+  transform: scale(1.02);
+}
+
+.hdr-plate-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: rgba(9, 10, 10, 0.85);
+  backdrop-filter: blur(4px);
+  color: var(--clr-gold, #BCB70C);
+  padding: 0.35rem 0.85rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 236, 195, 0.2);
+  border-radius: 2px;
+}
+
+.hdr-plate-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding: 0 0.5rem;
+}
+
+.hdr-plate-caption__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--clr-heritage-text-dark);
+}
+
+.hdr-plate-caption__meta {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--clr-heritage-muted);
+}
+
+/* ─── 6. TECHNICAL DISCIPLINE PILLARS (Dark section from sample.jpg) ── */
+.tech-pillars-section {
+  background-color: var(--clr-heritage-charcoal);
+  color: #FFFFFF;
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+  position: relative;
+}
+
+.tech-pillars__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.tech-pillars__header {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 4rem;
+}
+
+.tech-pillars__eyebrow {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--clr-gold, #BCB70C);
+  margin-bottom: 0.5rem;
+}
+
+.tech-pillars__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  color: var(--clr-cream, #FFECC3);
+}
+
+.tech-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.tech-pillar-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 236, 195, 0.12);
+  padding: 2.25rem 1.75rem;
+  border-radius: var(--radius-sm, 2px);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s ease;
+}
+
+.tech-pillar-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--clr-gold, #BCB70C);
+  transform: translateY(-4px);
+}
+
+.tech-pillar-card__icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(188, 183, 12, 0.12);
+  color: var(--clr-gold, #BCB70C);
+  margin-bottom: 1.5rem;
+}
+
+.tech-pillar-card__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--clr-cream, #FFECC3);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.tech-pillar-card__desc {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgba(255, 236, 195, 0.65);
+}
+
+/* ─── 7. PHILOSOPHY QUOTE BLOCK (inspired by sample.jpg) ────────── */
+.philosophy-quote-section {
+  background-color: var(--clr-heritage-stone);
+  padding: clamp(5rem, 8vw, 8rem) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy-quote__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.philosophy-quote__mark {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 6rem;
+  line-height: 0.5;
+  color: var(--clr-heritage-wine);
+  margin-bottom: 1.5rem;
+  opacity: 0.4;
+}
+
+.philosophy-quote__text {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--clr-heritage-text-dark);
+  margin-bottom: 2rem;
+}
+
+.philosophy-quote__author {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clr-heritage-wine);
+}
+
+.philosophy-quote__title {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  color: var(--clr-heritage-muted);
+  margin-top: 0.25rem;
+}
+
+/* ─── 8. PRINT ACQUISITIONS CTA BAR (Burgundy bar from sample.jpg) ─ */
+.heritage-cta-bar {
+  background-color: var(--clr-heritage-wine);
+  color: #FFFFFF;
+  padding: 3rem 0;
+}
+
+.heritage-cta-bar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.heritage-cta-bar__text h3 {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+
+.heritage-cta-bar__text p {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.heritage-cta-bar__btn-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-heritage-light {
+  background: #FFFFFF;
+  color: var(--clr-heritage-wine);
+  padding: 0.9rem 1.75rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border-radius: var(--radius-sm, 2px);
+  transition: all 0.3s;
+}
+
+.btn-heritage-light:hover {
+  background: var(--clr-gold, #BCB70C);
+  color: #000000;
+}
+
+.btn-heritage-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  padding: 0.9rem 1.75rem;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border-radius: var(--radius-sm, 2px);
+  transition: all 0.3s;
+}
+
+.btn-heritage-outline:hover {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ─── 9. FULL-SCREEN LIGHTBOX MODAL ───────────────────────────── */
+.hdr-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(9, 10, 10, 0.96);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hdr-lightbox.active {
+  display: flex;
+  opacity: 1;
+}
+
+.hdr-lightbox__content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hdr-lightbox__img {
+  max-width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 236, 195, 0.15);
+}
+
+.hdr-lightbox__caption {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.3rem;
+  color: var(--clr-cream, #FFECC3);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.hdr-lightbox__close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 2.5rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.hdr-lightbox__close:hover {
+  color: var(--clr-gold, #BCB70C);
+}
+
+/* ─── 10. RESPONSIVE BREAKPOINTS ──────────────────────────────── */
+@media (max-width: 1100px) {
+  .thewatta-hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .thewatta-hero__visual {
+    min-height: 420px;
+  }
+  .thewatta-hero__visual::before {
+    background: linear-gradient(
+      to bottom,
+      var(--clr-heritage-cream) 0%,
+      rgba(249, 246, 240, 0) 25%
+    );
+  }
+  .heritage-ribbon-bar__inner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .arch-stories__inner {
+    grid-template-columns: 1fr;
+  }
+  .tech-pillars__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .heritage-ribbon-bar__inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .heritage-ribbon-item:not(:last-child)::after {
+    display: none;
+  }
+  .arch-stories__gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .tech-pillars__grid {
+    grid-template-columns: 1fr;
+  }
+  .heritage-cta-bar__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
