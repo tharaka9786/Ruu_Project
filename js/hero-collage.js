@@ -8,7 +8,7 @@ export function initHeroCollage() {
   const totalImages = 24;
   const imagePaths = Array.from({ length: totalImages }, (_, i) => {
     const num = String(i + 1).padStart(2, '0');
-    return `images/hero/hero-${num}.jpg`;
+    return `assets/images/hero/hero-${num}.jpg`;
   });
 
   // Check prefers-reduced-motion

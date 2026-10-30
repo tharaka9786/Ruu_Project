@@ -1,0 +1,387 @@
+/* css/legal-page.css — Ruu Arts Legal Pages (Privacy Policy & Terms of Service) */
+
+/* ─── HERO HEADER ────────────────────────────────────────── */
+.legal-hero {
+  position: relative;
+  width: 100%;
+  padding: 9rem 2rem 4rem;
+  background: radial-gradient(circle at 50% 20%, rgba(188, 183, 12, 0.08) 0%, rgba(9, 10, 10, 1) 70%),
+              linear-gradient(to bottom, #090A0A 0%, #0d0f10 100%);
+  border-bottom: 1px solid rgba(255, 236, 195, 0.08);
+  text-align: center;
+}
+
+.legal-hero__inner {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.legal-hero__badge {
+  display: inline-block;
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clr-gold, #BCB70C);
+  background: rgba(188, 183, 12, 0.08);
+  border: 1px solid rgba(188, 183, 12, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.legal-hero__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--clr-cream, #FFECC3);
+  line-height: 1.15;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.legal-hero__subtitle {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 1rem;
+  color: rgba(255, 236, 195, 0.7);
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.6;
+}
+
+.legal-hero__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.825rem;
+  color: rgba(255, 236, 195, 0.5);
+  font-family: var(--ff-body, 'Inter', sans-serif);
+}
+
+.legal-hero__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legal-hero__meta-dot {
+  color: var(--clr-gold, #BCB70C);
+}
+
+/* ─── BREADCRUMBS ────────────────────────────────────────── */
+.legal-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 236, 195, 0.5);
+}
+
+.legal-breadcrumb a {
+  color: rgba(255, 236, 195, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.legal-breadcrumb a:hover {
+  color: var(--clr-gold, #BCB70C);
+}
+
+.legal-breadcrumb__sep {
+  opacity: 0.4;
+}
+
+.legal-breadcrumb__current {
+  color: var(--clr-cream, #FFECC3);
+}
+
+/* ─── CONTENT CONTAINER ──────────────────────────────────── */
+.legal-content {
+  background: var(--clr-black, #090A0A);
+  padding: 4rem 2rem 6rem;
+}
+
+.legal-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ─── TABLE OF CONTENTS / QUICK JUMP ─────────────────────── */
+.legal-toc {
+  background: rgba(255, 236, 195, 0.02);
+  border: 1px solid rgba(255, 236, 195, 0.08);
+  border-radius: var(--radius-sm, 2px);
+  padding: 1.75rem 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.legal-toc__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.35rem;
+  color: var(--clr-cream, #FFECC3);
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.legal-toc__title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background: var(--clr-gold, #BCB70C);
+  border-radius: 1px;
+}
+
+.legal-toc__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem 1.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.legal-toc__list a {
+  color: rgba(255, 236, 195, 0.7);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.legal-toc__list a:hover {
+  color: var(--clr-gold, #BCB70C);
+  transform: translateX(4px);
+}
+
+.legal-toc__num {
+  color: var(--clr-gold, #BCB70C);
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-right: 0.4rem;
+}
+
+/* ─── ARTICLE SECTIONS ───────────────────────────────────── */
+.legal-section {
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 236, 195, 0.06);
+}
+
+.legal-section:last-of-type {
+  border-bottom: none;
+}
+
+.legal-section__header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.legal-section__num {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--clr-gold, #BCB70C);
+}
+
+.legal-section__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  color: var(--clr-cream, #FFECC3);
+  letter-spacing: 0.5px;
+  line-height: 1.25;
+}
+
+.legal-section p {
+  font-family: var(--ff-body, 'Inter', sans-serif);
+  font-size: 0.975rem;
+  line-height: 1.8;
+  color: rgba(255, 236, 195, 0.78);
+  margin-bottom: 1.15rem;
+}
+
+.legal-section p strong {
+  color: var(--clr-cream, #FFECC3);
+  font-weight: 600;
+}
+
+.legal-section a {
+  color: var(--clr-teal, #007A98);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.legal-section a:hover {
+  color: var(--clr-gold, #BCB70C);
+}
+
+/* ─── BULLET LISTS ───────────────────────────────────────── */
+.legal-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.legal-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 236, 195, 0.78);
+}
+
+.legal-list li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  font-size: 0.55rem;
+  color: var(--clr-gold, #BCB70C);
+}
+
+.legal-list li strong {
+  color: var(--clr-cream, #FFECC3);
+}
+
+/* ─── HIGHLIGHT / CALLOUT BOXES ──────────────────────────── */
+.legal-callout {
+  background: rgba(188, 183, 12, 0.035);
+  border: 1px solid rgba(188, 183, 12, 0.22);
+  border-left: 3px solid var(--clr-gold, #BCB70C);
+  border-radius: var(--radius-sm, 2px);
+  padding: 1.5rem 1.75rem;
+  margin: 1.75rem 0;
+}
+
+.legal-callout--info {
+  background: rgba(0, 122, 152, 0.05);
+  border-color: rgba(0, 122, 152, 0.3);
+  border-left-color: var(--clr-teal, #007A98);
+}
+
+.legal-callout__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.2rem;
+  color: var(--clr-cream, #FFECC3);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.legal-callout p {
+  margin-bottom: 0;
+  font-size: 0.925rem;
+  color: rgba(255, 236, 195, 0.85);
+  line-height: 1.7;
+}
+
+/* ─── CONTACT & GOVERNANCE CARD ──────────────────────────── */
+.legal-contact-card {
+  background: linear-gradient(135deg, rgba(255, 236, 195, 0.03) 0%, rgba(9, 10, 10, 0.9) 100%);
+  border: 1px solid rgba(255, 236, 195, 0.12);
+  border-radius: var(--radius-sm, 2px);
+  padding: 2.25rem;
+  margin-top: 2.5rem;
+}
+
+.legal-contact-card__title {
+  font-family: var(--ff-heading, 'Cormorant Garamond', serif);
+  font-size: 1.5rem;
+  color: var(--clr-cream, #FFECC3);
+  margin-bottom: 0.75rem;
+}
+
+.legal-contact-card__desc {
+  font-size: 0.95rem;
+  color: rgba(255, 236, 195, 0.7);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.legal-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.legal-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: rgba(255, 236, 195, 0.02);
+  border: 1px solid rgba(255, 236, 195, 0.06);
+  padding: 1rem;
+  border-radius: var(--radius-sm, 2px);
+}
+
+.legal-contact-item__icon {
+  color: var(--clr-gold, #BCB70C);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.legal-contact-item__label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 236, 195, 0.5);
+  margin-bottom: 0.25rem;
+}
+
+.legal-contact-item__value {
+  font-size: 0.9rem;
+  color: var(--clr-cream, #FFECC3);
+  word-break: break-word;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.legal-contact-item__value:hover {
+  color: var(--clr-gold, #BCB70C);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .legal-hero {
+    padding: 7rem 1.25rem 3rem;
+  }
+
+  .legal-content {
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  .legal-toc {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .legal-toc__list {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .legal-hero__meta {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .legal-contact-card {
+    padding: 1.5rem;
+  }
+}
+

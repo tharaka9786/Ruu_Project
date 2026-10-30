@@ -18,6 +18,8 @@ export default defineConfig({
         exhibitionStroboscopic: resolve(__dirname, 'exhibition-stroboscopic.html'),
         exhibitionCulinary: resolve(__dirname, 'exhibition-culinary.html'),
         exhibitionThewatta: resolve(__dirname, 'exhibition-thewatta.html'),
+        privacyPolicy: resolve(__dirname, 'privacy-policy.html'),
+        termsOfService: resolve(__dirname, 'terms-of-service.html'),
       },
     },
   },

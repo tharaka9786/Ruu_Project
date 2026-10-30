@@ -50,47 +50,62 @@ export async function renderNews() {
 
   let items = [];
 
-  // Attempt to fetch and parse the blog articles live from blog.html
+  // 1. First attempt to fetch live published articles from Backend API
   try {
-    const res = await fetch('blog.html');
-    if (res.ok) {
-      const htmlText = await res.text();
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(htmlText, 'text/html');
-      const postElements = doc.querySelectorAll('.blog-list .blog-post');
-
-      if (postElements.length > 0) {
-        postElements.forEach((post, index) => {
-          const titleEl = post.querySelector('.blog-post__title');
-          const title = titleEl ? titleEl.innerHTML.replace(/<br\s*[\/]?>/gi, ' ').replace(/\s+/g, ' ').trim() : `Article 0${index + 1}`;
-          
-          const descEl = post.querySelector('.blog-post__desc');
-          const excerpt = descEl ? descEl.textContent.trim() : '';
-          
-          const imgEl = post.querySelector('.blog-post__bg');
-          const image = imgEl ? (imgEl.getAttribute('src') || '') : 'assets/blog-post-01.jpg';
-          
-          const link = post.getAttribute('href') || 'blog.html';
-          
-          const labelEl = post.querySelector('.blog-post__label');
-          const chapter = labelEl ? labelEl.textContent.trim() : `CHAPTER 0${index + 1}`;
-          
-          const date = post.getAttribute('data-date') || 'Oct 3, 2026';
-
-          items.push({
-            id: index + 1,
-            chapter,
-            title,
-            excerpt,
-            image,
-            link,
-            date
-          });
-        });
+    const apiRes = await fetch('api/news-articles.php');
+    if (apiRes.ok) {
+      const data = await apiRes.json();
+      if (data && data.success && Array.isArray(data.articles) && data.articles.length > 0) {
+        items = data.articles;
       }
     }
-  } catch (err) {
-    console.info('Live sync from blog.html used embedded blog articles fallback.');
+  } catch (apiErr) {
+    // API unavailable, proceed to blog.html parse fallback
+  }
+
+  // 2. If API not loaded, attempt to fetch and parse the blog articles live from blog.html
+  if (items.length === 0) {
+    try {
+      const res = await fetch('blog.html');
+      if (res.ok) {
+        const htmlText = await res.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlText, 'text/html');
+        const postElements = doc.querySelectorAll('.blog-list .blog-post');
+
+        if (postElements.length > 0) {
+          postElements.forEach((post, index) => {
+            const titleEl = post.querySelector('.blog-post__title');
+            const title = titleEl ? titleEl.innerHTML.replace(/<br\s*[\/]?>/gi, ' ').replace(/\s+/g, ' ').trim() : `Article 0${index + 1}`;
+            
+            const descEl = post.querySelector('.blog-post__desc');
+            const excerpt = descEl ? descEl.textContent.trim() : '';
+            
+            const imgEl = post.querySelector('.blog-post__bg');
+            const image = imgEl ? (imgEl.getAttribute('src') || '') : 'assets/blog-post-01.jpg';
+            
+            const link = post.getAttribute('href') || 'blog.html';
+            
+            const labelEl = post.querySelector('.blog-post__label');
+            const chapter = labelEl ? labelEl.textContent.trim() : `CHAPTER 0${index + 1}`;
+            
+            const date = post.getAttribute('data-date') || 'Oct 3, 2026';
+
+            items.push({
+              id: index + 1,
+              chapter,
+              title,
+              excerpt,
+              image,
+              link,
+              date
+            });
+          });
+        }
+      }
+    } catch (err) {
+      console.info('Live sync from blog.html used embedded blog articles fallback.');
+    }
   }
 
   // Resilient fallback to blogArticles if fetch unavailable

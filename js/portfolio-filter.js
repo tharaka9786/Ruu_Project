@@ -70,14 +70,17 @@ export function initPortfolioFilter() {
 
   items.forEach(item => {
     item.addEventListener('click', () => {
-      const src = item.querySelector('img').src;
-      lightboxImg.src = src;
+      const img = item.querySelector('img');
+      if (!img || !lightboxImg) return;
+      lightboxImg.src = img.src;
       lightbox.classList.add('active');
       document.body.style.overflow = 'hidden';
     });
   });
 
-  lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
   lightbox.addEventListener('click', e => {
     if (e.target === lightbox) closeLightbox();
   });

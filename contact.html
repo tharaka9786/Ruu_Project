@@ -592,8 +592,8 @@
 
     <div class="footer__bottom">
       <div class="footer__bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
         <span class="footer__bottom-text" style="font-family: 'Inter', sans-serif; font-size: 0.75rem; color: rgba(255,236,195,0.4);">&copy; 2020&ndash;2026 Ruu Arts</span>
       </div>
       <p class="footer__developer-credit">
@@ -631,16 +631,36 @@
     setupCopyBtn('copyEmailBtn', 'janakachathuranga1122@gmail.com');
     setupCopyBtn('copyPhoneBtn', '+94713991194');
 
-    // Newsletter subscription simulation
-    window.handleNewsletterSubmit = function() {
+    // Real Newsletter subscription backend integration
+    window.handleNewsletterSubmit = async function() {
       const emailInput = document.getElementById('newsletterEmail');
       const banner = document.getElementById('newsletterFeedback');
-      if (emailInput && emailInput.value) {
+      const email = emailInput ? emailInput.value.trim() : '';
+
+      if (!email) return;
+
+      try {
+        const res = await fetch('api/newsletter-subscribe.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, source: 'Contact Page Subscription' })
+        });
+        const data = await res.json();
+
+        banner.className = 'feedback-banner ' + (data.success ? 'feedback-banner--success' : 'feedback-banner--error');
+        banner.textContent = data.message || (data.success ? 'Thank you for subscribing!' : 'Subscription failed.');
         banner.style.display = 'block';
-        emailInput.value = '';
+
+        if (data.success) {
+          emailInput.value = '';
+        }
         setTimeout(() => {
           banner.style.display = 'none';
-        }, 5000);
+        }, 6000);
+      } catch (err) {
+        banner.className = 'feedback-banner feedback-banner--error';
+        banner.textContent = 'Network error. Please try again.';
+        banner.style.display = 'block';
       }
     };
 
@@ -658,31 +678,56 @@
       });
     }
 
-    // Interactive Inquiry Submit & Mailto generator (formatted from emile preve.md)
-    window.handleInquirySubmit = function() {
+    // Real Inquiry Submit Backend Integration
+    window.handleInquirySubmit = async function() {
       const name = document.getElementById('inqFullName').value.trim();
       const email = document.getElementById('inqEmail').value.trim();
       const subjectCat = document.getElementById('inqSubject').value;
       const message = document.getElementById('inqMessage').value.trim();
       const banner = document.getElementById('inquiryFeedback');
+      const submitBtn = document.querySelector('#quickInquiryForm button[type="submit"]');
 
-      const mailtoSubject = encodeURIComponent(`[Website Inquiry: ${subjectCat}] from ${name}`);
-      const mailtoBody = encodeURIComponent(
-        `NEW WEBSITE INQUIRY RECEIVED\n` +
-        `--------------------------------------------------\n` +
-        `• Full Name   : ${name}\n` +
-        `• Email       : ${email}\n` +
-        `• Category    : ${subjectCat}\n` +
-        `--------------------------------------------------\n\n` +
-        `Message:\n${message}\n\n` +
-        `--------------------------------------------------\n` +
-        `Sent via Ruu Arts Contact Portal`
-      );
+      if (!name || !email || !message) return;
 
-      banner.style.display = 'block';
-      setTimeout(() => {
-        window.location.href = `mailto:janakachathuranga1122@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-      }, 500);
+      const origBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Message...';
+      }
+
+      try {
+        const res = await fetch('api/inquiry-submit.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            full_name: name,
+            email: email,
+            category: subjectCat,
+            message: message
+          })
+        });
+
+        const data = await res.json();
+
+        banner.className = 'feedback-banner ' + (data.success ? 'feedback-banner--success' : 'feedback-banner--error');
+        banner.textContent = data.message || (data.success ? 'Inquiry delivered successfully!' : 'Submission failed.');
+        banner.style.display = 'block';
+
+        if (data.success) {
+          document.getElementById('inqFullName').value = '';
+          document.getElementById('inqEmail').value = '';
+          document.getElementById('inqMessage').value = '';
+        }
+      } catch (err) {
+        banner.className = 'feedback-banner feedback-banner--error';
+        banner.textContent = 'Connection error. Please try again or email directly.';
+        banner.style.display = 'block';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+        }
+      }
     };
   </script>
 </body>
