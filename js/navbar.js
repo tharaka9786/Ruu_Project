@@ -22,6 +22,17 @@ export function initNavbar() {
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
+  // Mark current page link active uniformly across desktop & mobile navbars
+  const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  document.querySelectorAll('.navbar__links a, .mobile-overlay a').forEach((link) => {
+    const href = (link.getAttribute('href') || '').split('#')[0].split('?')[0].toLowerCase();
+    if (href && href === currentFile) {
+      link.classList.add('active');
+    } else if (href && href !== currentFile) {
+      link.classList.remove('active');
+    }
+  });
+
   if (!hamburger || !mobileOverlay) return;
 
   // Enhance .mobile-dropdown blocks so only main topics show initially

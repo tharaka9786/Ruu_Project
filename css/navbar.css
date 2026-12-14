@@ -66,6 +66,19 @@
   color: var(--clr-teal);
 }
 
+.navbar__links a.active {
+  color: var(--clr-gold);
+}
+
+.navbar__links a.active::after {
+  width: 100%;
+  background: var(--clr-gold);
+}
+
+.mobile-overlay a.active {
+  color: var(--clr-gold);
+}
+
 .dropdown {
   position: relative;
 }
