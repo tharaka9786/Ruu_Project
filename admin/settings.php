@@ -271,8 +271,8 @@ async function handleProfileSubmit(e) {
   btn.textContent = 'Saving...';
 
   try {
-    const res = await apiRequest('api/settings.php', {
-      action: 'update_admin_profile',
+    const res = await apiRequest('api/settings.php', 'POST', {
+      action: 'update_profile',
       full_name: document.getElementById('adminFullName').value.trim(),
       username: document.getElementById('adminUsername').value.trim(),
       email: document.getElementById('adminEmail').value.trim()

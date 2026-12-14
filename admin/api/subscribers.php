@@ -8,7 +8,11 @@ require_once __DIR__ . '/../../backend/helpers/auth.php';
 require_once __DIR__ . '/../../backend/helpers/response.php';
 
 requireAdminAuth(true);
-$pdo = getDbConnection();
+try {
+    $pdo = getDbConnection();
+} catch (Throwable $e) {
+    jsonError('Service temporarily unavailable.', 500);
+}
 
 $action = $_GET['action'] ?? ($_POST['action'] ?? 'list');
 

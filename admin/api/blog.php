@@ -9,12 +9,16 @@ require_once __DIR__ . '/../../backend/helpers/auth.php';
 require_once __DIR__ . '/../../backend/helpers/response.php';
 require_once __DIR__ . '/../../backend/services/uploader.php';
 
-requireAdminAuth();
+requireAdminAuth(true);
 
 header('Content-Type: application/json; charset=utf-8');
 
 $method = $_SERVER['REQUEST_METHOD'];
-$pdo = getDbConnection();
+try {
+    $pdo = getDbConnection();
+} catch (Throwable $e) {
+    jsonError('Service temporarily unavailable.', 500);
+}
 
 if ($method === 'GET') {
     if (isset($_GET['id'])) {
@@ -80,9 +84,9 @@ if ($method === 'POST') {
         $chapter = sanitizeString($jsonData['chapter'] ?? 'CHAPTER 01');
         $category = sanitizeString($jsonData['category'] ?? 'VISUAL ARTS');
         $excerpt = sanitizeString($jsonData['excerpt'] ?? '');
-        $content = $jsonData['content'] ?? ''; // preserve formatted markup or paragraphs
-        $externalLink = sanitizeString($jsonData['external_link'] ?? '');
-        $status = in_array($jsonData['status'] ?? '', ['published', 'draft']) ? $jsonData['status'] : 'published';
+        $content = sanitizeRichHtml($jsonData['content'] ?? '');
+        $externalLink = trim((string) ($jsonData['external_link'] ?? ''));
+        $status = in_array($jsonData['status'] ?? '', ['published', 'draft'], true) ? $jsonData['status'] : 'published';
         $publishedDate = !empty($jsonData['published_date']) ? sanitizeString($jsonData['published_date']) : date('Y-m-d');
         $coverImage = trim($jsonData['existing_cover_image'] ?? '');
 
@@ -92,6 +96,10 @@ if ($method === 'POST') {
 
         if (empty($excerpt)) {
             jsonError('Article summary / excerpt is required.', 422);
+        }
+
+        if ($externalLink !== '' && !isSafeUrl($externalLink)) {
+            jsonError('Please enter a valid http/https external publication URL.', 422);
         }
 
         // Upload cover image
@@ -138,9 +146,9 @@ if ($method === 'POST') {
         $chapter = sanitizeString($jsonData['chapter'] ?? 'CHAPTER 01');
         $category = sanitizeString($jsonData['category'] ?? 'VISUAL ARTS');
         $excerpt = sanitizeString($jsonData['excerpt'] ?? '');
-        $content = $jsonData['content'] ?? '';
-        $externalLink = sanitizeString($jsonData['external_link'] ?? '');
-        $status = in_array($jsonData['status'] ?? '', ['published', 'draft']) ? $jsonData['status'] : 'published';
+        $content = sanitizeRichHtml($jsonData['content'] ?? '');
+        $externalLink = trim((string) ($jsonData['external_link'] ?? ''));
+        $status = in_array($jsonData['status'] ?? '', ['published', 'draft'], true) ? $jsonData['status'] : 'published';
         $publishedDate = !empty($jsonData['published_date']) ? sanitizeString($jsonData['published_date']) : date('Y-m-d');
         $coverImage = trim($jsonData['existing_cover_image'] ?? '');
 
@@ -150,6 +158,10 @@ if ($method === 'POST') {
 
         if (empty($title)) {
             jsonError('Article title is required.', 422);
+        }
+
+        if ($externalLink !== '' && !isSafeUrl($externalLink)) {
+            jsonError('Please enter a valid http/https external publication URL.', 422);
         }
 
         if (isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] !== UPLOAD_ERR_NO_FILE) {
@@ -209,10 +221,11 @@ if ($method === 'POST') {
         $stmt->execute([$id]);
         $row = $stmt->fetch();
 
-        if ($row && str_starts_with($row['cover_image'], 'uploads/')) {
-            $fullPath = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $row['cover_image']);
-            if (file_exists($fullPath)) {
-                @unlink($fullPath);
+        if ($row && strpos($row['cover_image'], 'uploads/') === 0) {
+            $uploadsRoot = realpath(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'uploads');
+            $targetPath = realpath(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $row['cover_image']));
+            if ($uploadsRoot && $targetPath && strpos($targetPath, $uploadsRoot . DIRECTORY_SEPARATOR) === 0 && is_file($targetPath)) {
+                @unlink($targetPath);
             }
         }
 

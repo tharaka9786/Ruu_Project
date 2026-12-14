@@ -170,7 +170,7 @@
 
 .category-marquee__track {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 5rem 3rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -306,7 +306,34 @@
 }
 
 @media (max-width: 768px) {
+  .store-categories {
+    padding: 4rem 1.25rem;
+  }
+
+  .category-marquee-container {
+    padding: 2.5rem 0.5rem;
+  }
+
+  .category-marquee__track {
+    gap: 2.5rem 1.5rem;
+  }
+
   .store-promo__block {
-    min-height: 400px;
+    flex: 1 1 100%;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  .store-categories {
+    padding: 3rem 1rem;
+  }
+
+  .category-marquee-container {
+    padding: 1.5rem 0;
+  }
+
+  .store-promo__block {
+    min-height: 320px;
   }
 }

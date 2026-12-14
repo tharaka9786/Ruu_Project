@@ -3,10 +3,16 @@ require_once __DIR__ . '/../../backend/helpers/auth.php';
 $admin = requireAdminAuth();
 $csrfToken = getCsrfToken();
 
-// Query unread inquiries count for badge
-$pdo = getDbConnection();
-$unreadInquiriesCount = (int) $pdo->query("SELECT COUNT(*) FROM inquiries WHERE status = 'new'")->fetchColumn();
-$activeSubscribersCount = (int) $pdo->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status = 'active'")->fetchColumn();
+// Query unread counts safely without leaking database details on error
+$unreadInquiriesCount = 0;
+$activeSubscribersCount = 0;
+try {
+    $pdo = getDbConnection();
+    $unreadInquiriesCount = (int) $pdo->query("SELECT COUNT(*) FROM inquiries WHERE status = 'new'")->fetchColumn();
+    $activeSubscribersCount = (int) $pdo->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status = 'active'")->fetchColumn();
+} catch (Throwable $e) {
+    error_log('Header badge query failed: ' . $e->getMessage());
+}
 
 $pageTitle = $pageTitle ?? 'Executive Dashboard';
 $activeNav  = $activeNav ?? 'dashboard';

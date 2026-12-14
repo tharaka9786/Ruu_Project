@@ -6,17 +6,22 @@
 
 require_once __DIR__ . '/../backend/config/db.php';
 require_once __DIR__ . '/../backend/helpers/response.php';
+require_once __DIR__ . '/../backend/helpers/rate_limit.php';
 
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, X-Requested-With');
+applyCorsHeaders(['POST', 'OPTIONS']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonError('Only POST requests are supported.', 405);
+}
+
+$clientIp = getClientIp();
+if (!consumeRateLimit('public_newsletter', $clientIp, 8, 600)) {
+    jsonError('Too many subscription attempts. Please wait a few minutes and try again.', 429);
 }
 
 // Support both JSON body and form-data/urlencoded
@@ -30,13 +35,11 @@ if (!empty($data['studio_bot_guard']) || !empty($data['website'])) {
 }
 
 $email = strtolower(trim($data['email'] ?? ''));
-$source = sanitizeString($data['source'] ?? 'Website Form');
+$source = substr(sanitizeString($data['source'] ?? 'Website Form'), 0, 100);
 
 if (empty($email) || !isValidEmail($email)) {
     jsonError('Please provide a valid email address.', 422);
 }
-
-$clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
 
 try {
     $pdo = getDbConnection();

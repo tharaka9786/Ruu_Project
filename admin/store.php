@@ -599,6 +599,12 @@ async function executeDeleteProduct() {
     btn.textContent = 'Confirm Delete';
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (new URLSearchParams(window.location.search).get('action') === 'add') {
+    openProductModal();
+  }
+});
 </script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

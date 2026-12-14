@@ -789,7 +789,7 @@
 /* Featured Portfolios Grid (YouTube, Adobe Stock, Behance, Shutterstock) */
 .featured-portfolios-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1.5rem;
 }
 
@@ -1085,6 +1085,7 @@
   }
 
   .contact-info-card__value {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
   }
 }

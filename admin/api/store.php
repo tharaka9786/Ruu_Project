@@ -9,12 +9,16 @@ require_once __DIR__ . '/../../backend/helpers/auth.php';
 require_once __DIR__ . '/../../backend/helpers/response.php';
 require_once __DIR__ . '/../../backend/services/uploader.php';
 
-requireAdminAuth();
+requireAdminAuth(true);
 
 header('Content-Type: application/json; charset=utf-8');
 
 $method = $_SERVER['REQUEST_METHOD'];
-$pdo = getDbConnection();
+try {
+    $pdo = getDbConnection();
+} catch (Throwable $e) {
+    jsonError('Service temporarily unavailable.', 500);
+}
 
 $validCategories = [
     'wall-arts'  => 'Wall Arts & Canvases',
@@ -260,10 +264,11 @@ if ($method === 'POST') {
         $stmt->execute([$id]);
         $row = $stmt->fetch();
 
-        if ($row && str_starts_with($row['primary_image'], 'uploads/')) {
-            $fullPath = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $row['primary_image']);
-            if (file_exists($fullPath)) {
-                @unlink($fullPath);
+        if ($row && strpos($row['primary_image'], 'uploads/') === 0) {
+            $uploadsRoot = realpath(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'uploads');
+            $targetPath = realpath(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $row['primary_image']));
+            if ($uploadsRoot && $targetPath && strpos($targetPath, $uploadsRoot . DIRECTORY_SEPARATOR) === 0 && is_file($targetPath)) {
+                @unlink($targetPath);
             }
         }
 

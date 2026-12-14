@@ -90,6 +90,7 @@
 
 .social-icons {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-md);
   margin-bottom: var(--space-xl);
 }
@@ -160,6 +161,12 @@
 
 @media (max-width: 768px) {
   .newsletter-section__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .newsletter-form__row {
     grid-template-columns: 1fr;
   }
 }

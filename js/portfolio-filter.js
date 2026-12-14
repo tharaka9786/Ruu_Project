@@ -72,7 +72,15 @@ export function initPortfolioFilter() {
     item.addEventListener('click', () => {
       const img = item.querySelector('img');
       if (!img || !lightboxImg) return;
-      lightboxImg.src = img.src;
+      const fullSrc = img.dataset.full || img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || 'Ruu Arts Portfolio Piece';
+      lightboxImg.onerror = () => {
+        lightboxImg.onerror = null;
+        if (lightboxImg.src !== img.src) {
+          lightboxImg.src = img.src;
+        }
+      };
+      lightboxImg.src = fullSrc;
       lightbox.classList.add('active');
       document.body.style.overflow = 'hidden';
     });

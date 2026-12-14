@@ -1,9 +1,9 @@
 <?php
-$pageTitle = 'Client Inquiries';
-$activeNav  = 'inquiries';
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/../backend/helpers/auth.php';
+requireAdminAuth();
+$pdo = getDbConnection();
 
-// Handle CSV Export
+// Handle CSV Export before HTML output
 if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename=ruu_arts_inquiries_' . date('Y-m-d') . '.csv');
@@ -12,11 +12,15 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     
     $stmt = $pdo->query("SELECT id, created_at, full_name, email, phone, category, status, message, client_ip FROM inquiries ORDER BY created_at DESC");
     while ($row = $stmt->fetch()) {
-        fputcsv($out, $row);
+        fputcsv($out, array_map('sanitizeCsvCell', $row));
     }
     fclose($out);
     exit;
 }
+
+$pageTitle = 'Client Inquiries';
+$activeNav  = 'inquiries';
+require_once __DIR__ . '/includes/header.php';
 
 // Filtering & Search
 $statusFilter = $_GET['status'] ?? 'all';
@@ -238,7 +242,13 @@ function viewInquiry(data) {
   activeInquiry = data;
   document.getElementById('inqModalName').textContent = data.full_name;
   document.getElementById('inqModalCategory').textContent = data.category;
-  document.getElementById('inqModalEmail').innerHTML = `<a href="mailto:${data.email}" style="color: var(--clr-gold);">${data.email}</a>`;
+  const emailWrap = document.getElementById('inqModalEmail');
+  emailWrap.textContent = '';
+  const emailLink = document.createElement('a');
+  emailLink.href = 'mailto:' + String(data.email || '').trim();
+  emailLink.style.color = 'var(--clr-gold)';
+  emailLink.textContent = String(data.email || '');
+  emailWrap.appendChild(emailLink);
   document.getElementById('inqModalPhone').textContent = data.phone || 'Not provided';
   document.getElementById('inqModalDate').textContent = data.created_at;
   document.getElementById('inqModalMessage').textContent = data.message;

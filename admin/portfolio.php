@@ -505,6 +505,12 @@ async function executeDeleteArtwork() {
     btn.textContent = 'Confirm Delete';
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (new URLSearchParams(window.location.search).get('action') === 'add') {
+    openArtworkModal();
+  }
+});
 </script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

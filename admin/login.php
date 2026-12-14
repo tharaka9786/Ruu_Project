@@ -14,8 +14,17 @@ $errorMessages = [
     'invalid_credentials' => 'Invalid username or password. Please try again.',
     'empty_fields'        => 'Please provide both your username and password.',
     'csrf'                => 'Security verification failed. Please try again.',
-    'session_expired'     => 'Your session has expired. Please sign in again.'
+    'session_expired'     => 'Your session has expired. Please sign in again.',
+    'rate_limited'        => 'Too many failed login attempts. Please wait 15 minutes and try again.'
 ];
+
+$needsSetup = false;
+try {
+    $pdoCheck = getDbConnection();
+    $needsSetup = ((int) $pdoCheck->query("SELECT COUNT(*) FROM admin_users")->fetchColumn()) === 0;
+} catch (Throwable $e) {
+    // Database may not be initialized yet; keep login screen clean without leaking details
+}
 
 $infoMessages = [
     'logged_out' => 'You have been signed out successfully.'
@@ -41,6 +50,12 @@ $infoMessages = [
       <h1 class="login-brand__title">Studio Portal</h1>
       <p class="login-brand__sub">Executive Administration</p>
     </div>
+
+    <?php if ($needsSetup): ?>
+      <div class="login-alert" style="background: rgba(188, 183, 12, 0.12); border-color: rgba(188, 183, 12, 0.35); color: var(--clr-cream);">
+        No administrator account exists yet. <a href="setup.php" style="color: var(--clr-gold); text-decoration: underline;">Complete first-time studio setup &rarr;</a>
+      </div>
+    <?php endif; ?>
 
     <?php if (isset($errorMessages[$error])): ?>
       <div class="login-alert">

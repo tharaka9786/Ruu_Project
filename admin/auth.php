@@ -34,6 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($result['success']) {
         header('Location: index.php');
         exit;
+    } elseif (!empty($result['rate_limited'])) {
+        header('Location: login.php?error=rate_limited');
+        exit;
     } else {
         header('Location: login.php?error=invalid_credentials');
         exit;

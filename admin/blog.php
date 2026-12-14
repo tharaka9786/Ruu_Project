@@ -544,6 +544,12 @@ async function executeDeleteArticle() {
     btn.textContent = 'Confirm Delete';
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (new URLSearchParams(window.location.search).get('action') === 'add') {
+    openBlogModal();
+  }
+});
 </script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

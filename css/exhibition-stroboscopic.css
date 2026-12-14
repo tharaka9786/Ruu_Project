@@ -626,7 +626,7 @@
 
 .strobe-plates-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 1.75rem;
 }
 
@@ -1053,6 +1053,27 @@
     grid-template-columns: 1fr;
   }
   .strobe-pillars__grid {
+    grid-template-columns: 1fr;
+  }
+  .strobe-lightbox {
+    padding: 1rem;
+  }
+  .strobe-lightbox__close {
+    top: 0.75rem;
+    right: 0.75rem;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .strobe-hero__visual {
+    min-height: 300px;
+  }
+  .strobe-ribbon-bar__inner {
     grid-template-columns: 1fr;
   }
 }

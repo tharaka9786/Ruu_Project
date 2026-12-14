@@ -7,11 +7,10 @@
 require_once __DIR__ . '/../backend/config/db.php';
 require_once __DIR__ . '/../backend/helpers/response.php';
 
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+applyCorsHeaders(['GET', 'OPTIONS']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
     exit;
 }
 
@@ -48,12 +47,20 @@ try {
     $stmt->execute($params);
     $items = $stmt->fetchAll();
 
+    foreach ($items as &$item) {
+        $item['image_path'] = resolveMediaUrl($item['image_path'] ?? '');
+        if (!empty($item['thumbnail_path'])) {
+            $item['thumbnail_path'] = resolveMediaUrl($item['thumbnail_path']);
+        }
+    }
+    unset($item);
+
     jsonResponse([
         'success' => true,
         'count'   => count($items),
         'items'   => $items
     ]);
-} catch (Exception $e) {
+} catch (Throwable $e) {
     error_log('Public portfolio API error: ' . $e->getMessage());
     jsonError('Failed to retrieve portfolio items.', 500);
 }

@@ -8,12 +8,16 @@ require_once __DIR__ . '/../../backend/config/db.php';
 require_once __DIR__ . '/../../backend/helpers/auth.php';
 require_once __DIR__ . '/../../backend/helpers/response.php';
 
-requireAdminAuth();
+requireAdminAuth(true);
 
 header('Content-Type: application/json; charset=utf-8');
 
 $method = $_SERVER['REQUEST_METHOD'];
-$pdo = getDbConnection();
+try {
+    $pdo = getDbConnection();
+} catch (Throwable $e) {
+    jsonError('Service temporarily unavailable.', 500);
+}
 $adminUser = getCurrentAdminUser();
 
 if ($method === 'GET') {
@@ -70,10 +74,18 @@ if ($method === 'POST') {
             ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)
         ");
 
+        // Validate social URLs before saving
+        $urlKeys = ['social_youtube', 'social_instagram', 'social_facebook', 'social_linkedin', 'social_behance', 'social_adobestock', 'social_shutterstock', 'social_dreamstime'];
+        foreach ($urlKeys as $uk) {
+            if (isset($data[$uk]) && trim((string) $data[$uk]) !== '' && !isSafeUrl((string) $data[$uk])) {
+                jsonError('Invalid URL scheme provided for ' . $uk . '. Only http/https URLs are permitted.', 422);
+            }
+        }
+
         $updatedCount = 0;
         foreach ($allowedKeys as $key) {
             if (isset($data[$key])) {
-                $val = sanitizeString($data[$key]);
+                $val = in_array($key, $urlKeys, true) ? trim((string) $data[$key]) : sanitizeString((string) $data[$key]);
                 $stmt->execute([$key, $val]);
                 $updatedCount++;
             }
@@ -111,9 +123,14 @@ if ($method === 'POST') {
             jsonError('The current password entered is incorrect.', 422);
         }
 
-        $newHash = password_hash($newPass, PASSWORD_BCRYPT);
+        $newHash = password_hash($newPass, PASSWORD_BCRYPT, ['cost' => 12]);
         $upd = $pdo->prepare("UPDATE admin_users SET password_hash = ? WHERE id = ?");
         $upd->execute([$newHash, $adminUser['id']]);
+
+        // Rotate session ID after password change
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            @session_regenerate_id(true);
+        }
 
         jsonResponse([
             'success' => true,
@@ -121,7 +138,7 @@ if ($method === 'POST') {
         ]);
     }
 
-    if ($action === 'update_profile') {
+    if ($action === 'update_profile' || $action === 'update_admin_profile') {
         $username = sanitizeString($data['username'] ?? '');
         $email    = strtolower(trim($data['email'] ?? ''));
         $fullName = sanitizeString($data['full_name'] ?? '');
@@ -130,24 +147,28 @@ if ($method === 'POST') {
             jsonError('Username and email are required.', 422);
         }
 
+        if (!preg_match('/^[a-zA-Z0-9_.-]{3,60}$/', $username)) {
+            jsonError('Username must be 3–60 characters (letters, numbers, _, ., -).', 422);
+        }
+
         if (!isValidEmail($email)) {
             jsonError('Please provide a valid administrative email address.', 422);
         }
 
-        // Check if username taken by another user
-        $chk = $pdo->prepare("SELECT id FROM admin_users WHERE username = ? AND id != ?");
-        $chk->execute([$username, $adminUser['id']]);
+        // Check if username or email taken by another user
+        $chk = $pdo->prepare("SELECT id FROM admin_users WHERE (username = ? OR email = ?) AND id != ?");
+        $chk->execute([$username, $email, $adminUser['id']]);
         if ($chk->fetch()) {
-            jsonError('This username is already taken by another account.', 422);
+            jsonError('This username or email is already used by another account.', 422);
         }
 
         $upd = $pdo->prepare("UPDATE admin_users SET username = ?, email = ?, full_name = ? WHERE id = ?");
         $upd->execute([$username, $email, $fullName, $adminUser['id']]);
 
-        // Refresh session
-        $_SESSION['admin_user']['username'] = $username;
-        $_SESSION['admin_user']['email'] = $email;
-        $_SESSION['admin_user']['full_name'] = $fullName;
+        // Refresh session using exact auth.php session keys
+        $_SESSION['admin_username']  = $username;
+        $_SESSION['admin_email']     = $email;
+        $_SESSION['admin_full_name'] = $fullName;
 
         jsonResponse([
             'success' => true,

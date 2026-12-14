@@ -5,16 +5,38 @@
  */
 
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/security_headers.php';
 require_once __DIR__ . '/response.php';
+require_once __DIR__ . '/rate_limit.php';
+
+if (!defined('ADMIN_SESSION_IDLE_TIMEOUT')) {
+    define('ADMIN_SESSION_IDLE_TIMEOUT', 3600); // 60 minutes inactivity timeout
+}
+
+/**
+ * Detects HTTPS cleanly including reverse proxies / Cloudflare SSL
+ */
+function isHttpsRequest(): bool {
+    if (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off') {
+        return true;
+    }
+    if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https') {
+        return true;
+    }
+    if (!empty($_SERVER['HTTP_CF_VISITOR']) && strpos($_SERVER['HTTP_CF_VISITOR'], '"https"') !== false) {
+        return true;
+    }
+    return ((int) ($_SERVER['SERVER_PORT'] ?? 0)) === 443;
+}
 
 function initSession(): void {
     if (session_status() === PHP_SESSION_NONE) {
         if (!headers_sent()) {
             $cookieParams = [
-                'lifetime' => 86400 * 7, // 7 days
+                'lifetime' => 0, // Session cookie expires on browser close; server enforces idle timeout
                 'path'     => '/',
                 'domain'   => '',
-                'secure'   => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on',
+                'secure'   => isHttpsRequest(),
                 'httponly' => true,
                 'samesite' => 'Lax'
             ];
@@ -27,11 +49,25 @@ function initSession(): void {
 }
 
 /**
- * Checks whether current user is logged in as an administrator
+ * Checks whether current user is logged in as an active administrator (with idle expiration)
  */
 function isAdminLoggedIn(): bool {
     initSession();
-    return !empty($_SESSION['admin_user_id']) && !empty($_SESSION['admin_username']);
+    if (empty($_SESSION['admin_user_id']) || empty($_SESSION['admin_username'])) {
+        return false;
+    }
+
+    // Enforce idle session timeout
+    if (!empty($_SESSION['admin_last_activity'])) {
+        if ((time() - (int) $_SESSION['admin_last_activity']) > ADMIN_SESSION_IDLE_TIMEOUT) {
+            logoutAdmin();
+            $_SESSION = [];
+            return false;
+        }
+    }
+
+    $_SESSION['admin_last_activity'] = time();
+    return true;
 }
 
 /**
@@ -39,30 +75,28 @@ function isAdminLoggedIn(): bool {
  */
 function requireAdminAuth(bool $isApi = false): array {
     initSession();
+    $wasLoggedIn = !empty($_SESSION['admin_user_id']);
     if (!isAdminLoggedIn()) {
         if ($isApi) {
-            jsonError('Unauthorized. Please log in.', 401);
+            $msg = $wasLoggedIn
+                ? 'Session expired due to inactivity. Please log in again.'
+                : 'Unauthorized. Please log in.';
+            jsonError($msg, 401);
         } else {
-            header('Location: login.php');
+            $param = $wasLoggedIn ? '?error=session_expired' : '';
+            header('Location: login.php' . $param);
             exit;
         }
     }
-    return [
-        'id'        => $_SESSION['admin_user_id'],
-        'username'  => $_SESSION['admin_username'],
-        'email'     => $_SESSION['admin_email'] ?? '',
-        'name'      => $_SESSION['admin_full_name'] ?? 'Administrator',
-        'full_name' => $_SESSION['admin_full_name'] ?? 'Administrator',
-        'role'      => 'superadmin'
-    ];
+    return getCurrentAdminUser();
 }
 
 /**
- * Returns current admin user data from session or database
+ * Returns current admin user data from session
  */
 function getCurrentAdminUser(): array {
     initSession();
-    if (!isAdminLoggedIn()) {
+    if (empty($_SESSION['admin_user_id']) || empty($_SESSION['admin_username'])) {
         return [
             'id'        => 0,
             'username'  => 'Guest',
@@ -72,48 +106,72 @@ function getCurrentAdminUser(): array {
             'role'      => 'guest'
         ];
     }
+    $fullName = $_SESSION['admin_full_name'] ?? 'Administrator';
     return [
-        'id'        => $_SESSION['admin_user_id'],
+        'id'        => (int) $_SESSION['admin_user_id'],
         'username'  => $_SESSION['admin_username'],
         'email'     => $_SESSION['admin_email'] ?? '',
-        'name'      => $_SESSION['admin_full_name'] ?? 'Administrator',
-        'full_name' => $_SESSION['admin_full_name'] ?? 'Administrator',
-        'role'      => 'superadmin'
+        'name'      => $fullName,
+        'full_name' => $fullName,
+        'role'      => $_SESSION['admin_role'] ?? 'admin'
     ];
 }
 
 /**
- * Verifies credentials and logs in the admin
+ * Verifies credentials and logs in the admin with file-based brute-force protection
  */
 function loginAdmin(string $identifier, string $password): array {
     initSession();
-    $pdo = getDbConnection();
+    $clientIp = getClientIp();
 
-    $stmt = $pdo->prepare("SELECT id, username, email, password_hash, full_name FROM admin_users WHERE username = ? OR email = ? LIMIT 1");
-    $stmt->execute([$identifier, $identifier]);
-    $user = $stmt->fetch();
+    // Max 5 failed login attempts per 15 minutes per IP
+    if (isRateLimited('admin_login', $clientIp, 5, 900)) {
+        return [
+            'success'      => false,
+            'rate_limited' => true,
+            'error'        => 'Too many failed login attempts. Please wait 15 minutes and try again.'
+        ];
+    }
 
-    if (!$user) {
+    try {
+        $pdo = getDbConnection();
+        $stmt = $pdo->prepare("SELECT id, username, email, password_hash, full_name, role FROM admin_users WHERE username = ? OR email = ? LIMIT 1");
+        $stmt->execute([$identifier, $identifier]);
+        $user = $stmt->fetch();
+    } catch (Throwable $e) {
+        error_log('Admin login DB error: ' . $e->getMessage());
+        return ['success' => false, 'error' => 'Authentication service temporarily unavailable.'];
+    }
+
+    if (!$user || !password_verify($password, $user['password_hash'])) {
+        consumeRateLimit('admin_login', $clientIp, 5, 900);
         return ['success' => false, 'error' => 'Invalid username or password.'];
     }
 
-    if (!password_verify($password, $user['password_hash'])) {
-        return ['success' => false, 'error' => 'Invalid username or password.'];
-    }
+    clearRateLimit('admin_login', $clientIp);
 
     // Regenerate session id to protect against session fixation
     if (session_status() === PHP_SESSION_ACTIVE) {
         @session_regenerate_id(true);
     }
 
-    $_SESSION['admin_user_id']   = (int) $user['id'];
-    $_SESSION['admin_username']  = $user['username'];
-    $_SESSION['admin_email']     = $user['email'];
-    $_SESSION['admin_full_name'] = $user['full_name'];
+    $_SESSION['admin_user_id']       = (int) $user['id'];
+    $_SESSION['admin_username']      = $user['username'];
+    $_SESSION['admin_email']         = $user['email'];
+    $_SESSION['admin_full_name']     = $user['full_name'];
+    $_SESSION['admin_role']          = $user['role'] ?? 'admin';
+    $_SESSION['admin_last_activity'] = time();
+
+    // Rotate CSRF token on authentication
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
     // Update last login
-    $upd = $pdo->prepare("UPDATE admin_users SET last_login = NOW() WHERE id = ?");
-    $upd->execute([$user['id']]);
+    try {
+        $upd = $pdo->prepare("UPDATE admin_users SET last_login = NOW() WHERE id = ?");
+        $upd->execute([$user['id']]);
+    } catch (Throwable $e) {
+        error_log('Failed to update last_login: ' . $e->getMessage());
+    }
 
     return ['success' => true, 'user' => $user];
 }
@@ -126,7 +184,7 @@ function logoutAdmin(): void {
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $params = session_get_cookie_params();
-        setcookie(
+        @setcookie(
             session_name(),
             '',
             time() - 42000,
@@ -136,7 +194,9 @@ function logoutAdmin(): void {
             $params['httponly']
         );
     }
-    session_destroy();
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        @session_destroy();
+    }
 }
 
 /**

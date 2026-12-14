@@ -1,8 +1,9 @@
 -- Ruu Arts Database Schema
--- Database: ruu_arts_db
+-- Compatible with MySQL 5.7 / 8.0+ and MariaDB 10.4+ (Shared Hosting / phpMyAdmin Ready)
+-- Instructions: Select your pre-created database in phpMyAdmin, then import this file.
 
-CREATE DATABASE IF NOT EXISTS `ruu_arts_db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `ruu_arts_db`;
+SET NAMES utf8mb4;
+SET time_zone = '+00:00';
 
 -- 1. Admin Users Table
 CREATE TABLE IF NOT EXISTS `admin_users` (
@@ -72,7 +73,7 @@ CREATE TABLE IF NOT EXISTS `store_products` (
     `description` TEXT NULL,
     `primary_image` VARCHAR(255) NOT NULL,
     `gallery_images` JSON NULL,
-    `available_sizes` JSON NULL, -- e.g. ["20_ x 16_", "30_ x 20_", "11_ x 14_"]
+    `available_sizes` JSON NULL,
     `in_stock` TINYINT(1) NOT NULL DEFAULT 1,
     `is_featured` TINYINT(1) NOT NULL DEFAULT 0,
     `sort_order` INT NOT NULL DEFAULT 0,
@@ -105,4 +106,3 @@ CREATE TABLE IF NOT EXISTS `studio_settings` (
     `setting_group` VARCHAR(50) NOT NULL DEFAULT 'general',
     `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-

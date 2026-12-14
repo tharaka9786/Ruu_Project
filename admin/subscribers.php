@@ -1,9 +1,9 @@
 <?php
-$pageTitle = 'Newsletter Subscribers';
-$activeNav  = 'subscribers';
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/../backend/helpers/auth.php';
+requireAdminAuth();
+$pdo = getDbConnection();
 
-// Handle CSV Export
+// Handle CSV Export before HTML output
 if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename=ruu_arts_subscribers_' . date('Y-m-d') . '.csv');
@@ -12,11 +12,15 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     
     $stmt = $pdo->query("SELECT id, email, status, source_page, subscribed_at FROM newsletter_subscribers ORDER BY subscribed_at DESC");
     while ($row = $stmt->fetch()) {
-        fputcsv($out, $row);
+        fputcsv($out, array_map('sanitizeCsvCell', $row));
     }
     fclose($out);
     exit;
 }
+
+$pageTitle = 'Newsletter Subscribers';
+$activeNav  = 'subscribers';
+require_once __DIR__ . '/includes/header.php';
 
 // Search
 $search = trim($_GET['search'] ?? '');

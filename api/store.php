@@ -7,11 +7,10 @@
 require_once __DIR__ . '/../backend/config/db.php';
 require_once __DIR__ . '/../backend/helpers/response.php';
 
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+applyCorsHeaders(['GET', 'OPTIONS']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
     exit;
 }
 
@@ -49,15 +48,17 @@ try {
     $products = $stmt->fetchAll();
 
     foreach ($products as &$p) {
+        $p['primary_image'] = resolveMediaUrl($p['primary_image'] ?? '');
         $p['available_sizes'] = json_decode($p['available_sizes'] ?? '[]', true) ?: [];
     }
+    unset($p);
 
     jsonResponse([
         'success' => true,
         'count'   => count($products),
         'products'=> $products
     ]);
-} catch (Exception $e) {
+} catch (Throwable $e) {
     error_log('Public store API error: ' . $e->getMessage());
     jsonError('Failed to retrieve store products.', 500);
 }

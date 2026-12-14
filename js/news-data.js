@@ -1,7 +1,7 @@
 /**
  * News and Blog Articles data and dynamic rendering logic for Ruu Arts.
- * Dynamically synchronizes content with the blog page (blog.html),
- * with built-in resilient fallback data.
+ * Dynamically synchronizes content with the PHP backend (`api/news-articles.php`)
+ * or `blog.html`, with resilient fallback data and strict XSS/URL protection.
  */
 
 export const blogArticles = [
@@ -37,12 +37,41 @@ export const blogArticles = [
   }
 ];
 
-// Alias for backward compatibility
 export const newsItems = blogArticles;
 
 /**
- * Renders the blog content dynamically under the 'News & Articles' section.
- * Queries blog.html to ensure synchronization with the blog page.
+ * Validates URLs to prevent XSS via javascript:, data:, or vbscript: URIs.
+ * Allows http/https URLs and safe local relative paths.
+ */
+function sanitizeSafeUrl(rawUrl, fallback = 'blog.html') {
+  if (typeof rawUrl !== 'string') return fallback;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return fallback;
+
+  // Reject control characters or protocol-relative external URLs
+  if (/[\u0000-\u001F\u007F]/.test(trimmed) || trimmed.startsWith('//')) {
+    return fallback;
+  }
+
+  // Safe relative path (no URI scheme)
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+    return trimmed;
+  }
+
+  try {
+    const parsed = new URL(trimmed, window.location.origin);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.href;
+    }
+  } catch {
+    return fallback;
+  }
+  return fallback;
+}
+
+/**
+ * Renders the blog content dynamically under the 'News & Articles' section
+ * using safe DOM node construction (no dynamic HTML string interpolation).
  */
 export async function renderNews() {
   const newsGrid = document.querySelector('.news-grid');
@@ -50,7 +79,7 @@ export async function renderNews() {
 
   let items = [];
 
-  // 1. First attempt to fetch live published articles from Backend API
+  // 1. Fetch live published articles from Backend API
   try {
     const apiRes = await fetch('api/news-articles.php');
     if (apiRes.ok) {
@@ -59,11 +88,11 @@ export async function renderNews() {
         items = data.articles;
       }
     }
-  } catch (apiErr) {
-    // API unavailable, proceed to blog.html parse fallback
+  } catch {
+    // API unavailable; continue to blog.html parse fallback
   }
 
-  // 2. If API not loaded, attempt to fetch and parse the blog articles live from blog.html
+  // 2. Fallback: parse static blog.html
   if (items.length === 0) {
     try {
       const res = await fetch('blog.html');
@@ -76,39 +105,31 @@ export async function renderNews() {
         if (postElements.length > 0) {
           postElements.forEach((post, index) => {
             const titleEl = post.querySelector('.blog-post__title');
-            const title = titleEl ? titleEl.innerHTML.replace(/<br\s*[\/]?>/gi, ' ').replace(/\s+/g, ' ').trim() : `Article 0${index + 1}`;
-            
+            const title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : `Article 0${index + 1}`;
+
             const descEl = post.querySelector('.blog-post__desc');
             const excerpt = descEl ? descEl.textContent.trim() : '';
-            
+
             const imgEl = post.querySelector('.blog-post__bg');
             const image = imgEl ? (imgEl.getAttribute('src') || '') : 'assets/blog-post-01.jpg';
-            
+
             const link = post.getAttribute('href') || 'blog.html';
-            
+
             const labelEl = post.querySelector('.blog-post__label');
             const chapter = labelEl ? labelEl.textContent.trim() : `CHAPTER 0${index + 1}`;
-            
+
             const date = post.getAttribute('data-date') || 'Oct 3, 2026';
 
-            items.push({
-              id: index + 1,
-              chapter,
-              title,
-              excerpt,
-              image,
-              link,
-              date
-            });
+            items.push({ id: index + 1, chapter, title, excerpt, image, link, date });
           });
         }
       }
-    } catch (err) {
+    } catch {
       console.info('Live sync from blog.html used embedded blog articles fallback.');
     }
   }
 
-  // Resilient fallback to blogArticles if fetch unavailable
+  // 3. Embedded fallback
   if (!items || items.length === 0) {
     items = blogArticles;
   }
@@ -121,30 +142,90 @@ export async function renderNews() {
     newsGrid.classList.add('news-grid--4');
   }
 
-  // Render cards
-  const newsHTML = items.map(item => {
-    const isExternal = item.link.startsWith('http');
-    const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+  const fragment = document.createDocumentFragment();
 
-    return `
-      <article class="news-card" data-reveal>
-        <a href="${item.link}" ${targetAttr} class="news-card__img-link" aria-label="${item.title}">
-          <div class="news-card__image">
-            <img src="${item.image}" alt="${item.title}" loading="lazy">
-            ${item.chapter ? `<span class="news-card__badge">${item.chapter}</span>` : ''}
-          </div>
-        </a>
-        <div class="news-card__body">
-          <time class="news-card__date">${item.date}</time>
-          <h3 class="news-card__title">
-            <a href="${item.link}" ${targetAttr} class="news-card__title-link">${item.title}</a>
-          </h3>
-          ${item.excerpt ? `<p class="news-card__excerpt">${item.excerpt}</p>` : ''}
-          <a href="${item.link}" ${targetAttr} class="news-card__link">Read Article &rarr;</a>
-        </div>
-      </article>
-    `;
-  }).join('');
+  items.forEach((item) => {
+    const safeLink = sanitizeSafeUrl(item.link, 'blog.html');
+    const safeImage = sanitizeSafeUrl(item.image, 'assets/blog-post-01.jpg');
+    const isExternal = /^https?:\/\//i.test(safeLink) && !safeLink.startsWith(window.location.origin);
+    const titleText = String(item.title || 'Untitled Article');
+    const chapterText = item.chapter ? String(item.chapter) : '';
+    const dateText = item.date ? String(item.date) : '';
+    const excerptText = item.excerpt ? String(item.excerpt) : '';
 
-  newsGrid.innerHTML = newsHTML;
+    const article = document.createElement('article');
+    article.className = 'news-card';
+    article.setAttribute('data-reveal', '');
+
+    const imgLink = document.createElement('a');
+    imgLink.href = safeLink;
+    if (isExternal) {
+      imgLink.target = '_blank';
+      imgLink.rel = 'noopener noreferrer';
+    }
+    imgLink.className = 'news-card__img-link';
+    imgLink.setAttribute('aria-label', titleText);
+
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'news-card__image';
+
+    const img = document.createElement('img');
+    img.src = safeImage;
+    img.alt = titleText;
+    img.loading = 'lazy';
+    imgWrap.appendChild(img);
+
+    if (chapterText) {
+      const badge = document.createElement('span');
+      badge.className = 'news-card__badge';
+      badge.textContent = chapterText;
+      imgWrap.appendChild(badge);
+    }
+
+    imgLink.appendChild(imgWrap);
+    article.appendChild(imgLink);
+
+    const body = document.createElement('div');
+    body.className = 'news-card__body';
+
+    const time = document.createElement('time');
+    time.className = 'news-card__date';
+    time.textContent = dateText;
+    body.appendChild(time);
+
+    const h3 = document.createElement('h3');
+    h3.className = 'news-card__title';
+    const titleLink = document.createElement('a');
+    titleLink.href = safeLink;
+    if (isExternal) {
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener noreferrer';
+    }
+    titleLink.className = 'news-card__title-link';
+    titleLink.textContent = titleText;
+    h3.appendChild(titleLink);
+    body.appendChild(h3);
+
+    if (excerptText) {
+      const p = document.createElement('p');
+      p.className = 'news-card__excerpt';
+      p.textContent = excerptText;
+      body.appendChild(p);
+    }
+
+    const readLink = document.createElement('a');
+    readLink.href = safeLink;
+    if (isExternal) {
+      readLink.target = '_blank';
+      readLink.rel = 'noopener noreferrer';
+    }
+    readLink.className = 'news-card__link';
+    readLink.textContent = 'Read Article \u2192';
+    body.appendChild(readLink);
+
+    article.appendChild(body);
+    fragment.appendChild(article);
+  });
+
+  newsGrid.replaceChildren(fragment);
 }

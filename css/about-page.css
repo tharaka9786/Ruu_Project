@@ -352,6 +352,17 @@
 }
 
 @media (max-width: 600px) {
+  .about-hero {
+    height: 65vh;
+    min-height: 400px;
+  }
+
+  .about-hero__content {
+    left: 1.25rem;
+    right: 1.25rem;
+    max-width: none;
+  }
+
   .about-hero__title {
     letter-spacing: 4px;
   }

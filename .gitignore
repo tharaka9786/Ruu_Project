@@ -4,14 +4,21 @@ node_modules/
 
 # Build and environment files
 dist/
+deploy/
+upload_parts/
 .env
 .env.local
+backend/config/env.php
+backend/storage/
+.backups/
+_originals_backup/
 .cache/
 *.log
 
 # OS generated files
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Large raw camera/working asset directories (production web assets are located in assets/)
 hiro page style/

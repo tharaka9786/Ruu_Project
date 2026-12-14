@@ -28,32 +28,39 @@ document.addEventListener('DOMContentLoaded', () => {
       const activeModal = document.querySelector('.modal-backdrop.active');
       if (activeModal) {
         activeModal.classList.remove('active');
+        document.body.style.overflow = '';
       }
     }
   });
 });
 
 /**
- * Shows an elegant toast notification
- * @param {string} message 
- * @param {'success'|'error'|'info'} type 
+ * Shows an elegant toast notification using safe DOM text nodes (XSS-safe)
+ * @param {string} message
+ * @param {'success'|'error'|'info'} type
  */
 function showToast(message, type = 'info') {
   const container = document.getElementById('toastContainer');
   if (!container) return;
 
   const toast = document.createElement('div');
-  toast.className = `toast toast--${type}`;
+  const safeType = ['success', 'error', 'info'].includes(type) ? type : 'info';
+  toast.className = `toast toast--${safeType}`;
 
-  const icon = type === 'success' 
-    ? '✓' 
-    : (type === 'error' ? '✕' : 'ℹ');
+  const icon = safeType === 'success'
+    ? '✓'
+    : (safeType === 'error' ? '✕' : 'ℹ');
 
-  toast.innerHTML = `
-    <span style="font-weight: 700; color: var(--clr-gold);">${icon}</span>
-    <span>${message}</span>
-  `;
+  const iconEl = document.createElement('span');
+  iconEl.style.fontWeight = '700';
+  iconEl.style.color = 'var(--clr-gold)';
+  iconEl.textContent = icon;
 
+  const msgEl = document.createElement('span');
+  msgEl.textContent = String(message ?? '');
+
+  toast.appendChild(iconEl);
+  toast.appendChild(msgEl);
   container.appendChild(toast);
 
   setTimeout(() => {
@@ -87,9 +94,22 @@ function closeModal(modalId) {
 }
 
 /**
- * Helper to perform authenticated API calls with CSRF token
+ * Helper to perform authenticated API calls with CSRF token.
+ * Supports both:
+ *   apiRequest(url, 'POST', payload)
+ *   apiRequest(url, payloadObject)  // defaults to POST
  */
-async function apiRequest(url, method = 'GET', data = null) {
+async function apiRequest(url, methodOrData = 'GET', maybeData = null) {
+  let method = 'GET';
+  let data = maybeData;
+
+  if (typeof methodOrData === 'string') {
+    method = methodOrData.toUpperCase();
+  } else if (methodOrData && typeof methodOrData === 'object') {
+    method = 'POST';
+    data = methodOrData;
+  }
+
   const csrfMeta = document.querySelector('meta[name="csrf-token"]');
   const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '';
 
@@ -99,7 +119,8 @@ async function apiRequest(url, method = 'GET', data = null) {
 
   const options = {
     method,
-    headers
+    headers,
+    credentials: 'same-origin'
   };
 
   if (data) {
@@ -108,13 +129,20 @@ async function apiRequest(url, method = 'GET', data = null) {
       options.body = data;
     } else {
       headers['Content-Type'] = 'application/json';
-      data.csrf_token = csrfToken;
-      options.body = JSON.stringify(data);
+      const payload = Object.assign({}, data, { csrf_token: csrfToken });
+      options.body = JSON.stringify(payload);
     }
   }
 
   try {
     const res = await fetch(url, options);
+    if (res.status === 401) {
+      showToast('Session expired. Redirecting to sign in...', 'error');
+      setTimeout(() => {
+        window.location.href = 'login.php?error=session_expired';
+      }, 900);
+      return { success: false, error: 'Unauthorized or session expired.' };
+    }
     const json = await res.json();
     return json;
   } catch (err) {
@@ -122,4 +150,3 @@ async function apiRequest(url, method = 'GET', data = null) {
     return { success: false, error: 'Network communication failure.' };
   }
 }
-

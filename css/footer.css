@@ -66,12 +66,15 @@
   color: rgba(255, 236, 195, 0.6);
   margin-bottom: var(--space-sm);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
+  overflow-wrap: anywhere;
 }
 
 .footer__social {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-md);
   margin-top: var(--space-md);
 }
@@ -143,5 +146,12 @@
 @media (max-width: 768px) {
   .footer__inner {
     grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__social {
+    gap: var(--space-sm);
   }
 }

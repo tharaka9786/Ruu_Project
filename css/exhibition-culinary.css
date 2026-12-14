@@ -1131,3 +1131,25 @@
     height: 360px;
   }
 }
+
+@media (max-width: 480px) {
+  .culinary-hero {
+    min-height: auto;
+    padding-top: 80px;
+  }
+  .culinary-hero__inner {
+    padding: 2rem 1rem 3.5rem;
+    gap: 2rem;
+  }
+  .culinary-hero__frame img {
+    height: 300px;
+  }
+  .culinary-study-card__img-wrap {
+    height: 280px;
+  }
+  .culinary-plate__img-box,
+  .culinary-plate--span-8 .culinary-plate__img-box,
+  .culinary-plate--span-12 .culinary-plate__img-box {
+    height: 260px;
+  }
+}

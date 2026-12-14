@@ -9,12 +9,16 @@ require_once __DIR__ . '/../../backend/helpers/auth.php';
 require_once __DIR__ . '/../../backend/helpers/response.php';
 require_once __DIR__ . '/../../backend/services/uploader.php';
 
-requireAdminAuth();
+requireAdminAuth(true);
 
 header('Content-Type: application/json; charset=utf-8');
 
 $method = $_SERVER['REQUEST_METHOD'];
-$pdo = getDbConnection();
+try {
+    $pdo = getDbConnection();
+} catch (Throwable $e) {
+    jsonError('Service temporarily unavailable.', 500);
+}
 
 // Allowed portfolio categories matching Ruu Arts filter taxonomy
 $validCategories = [
@@ -224,11 +228,12 @@ if ($method === 'POST') {
 
         if ($row) {
             $path = $row['image_path'];
-            // If uploaded file, delete from disk
-            if (str_starts_with($path, 'uploads/')) {
-                $fullPath = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $path);
-                if (file_exists($fullPath)) {
-                    @unlink($fullPath);
+            // If uploaded file, verify inside uploads/ before unlinking
+            if (strpos($path, 'uploads/') === 0) {
+                $uploadsRoot = realpath(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'uploads');
+                $targetPath = realpath(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $path));
+                if ($uploadsRoot && $targetPath && strpos($targetPath, $uploadsRoot . DIRECTORY_SEPARATOR) === 0 && is_file($targetPath)) {
+                    @unlink($targetPath);
                 }
             }
         }

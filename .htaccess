@@ -1,0 +1,27 @@
+# ==============================================================================
+# Ruu Arts — Minimal Local Apache Protection Rules
+# NOTE: Excluded from deploy/ for InfinityFree so provider-managed htdocs/.htaccess
+# (including ErrorDocument rules) is preserved without HTTP 500/502 risk.
+# ==============================================================================
+
+DirectoryIndex index.html index.php
+
+<FilesMatch "^(\.env.*|\.htaccess|\.gitignore|package\.json|package-lock\.json|vite\.config\.js|optimize-images\.mjs|build-deploy\.mjs)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(sql|md|log|bak|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
