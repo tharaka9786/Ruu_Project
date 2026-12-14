@@ -273,4 +273,16 @@
     font-size: 1.1rem;
     color: var(--clr-gold);
   }
+
+  .srv-hero__content {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .srv-hero__title {
+    letter-spacing: 4px;
+    font-size: clamp(2rem, 8.5vw, 3rem);
+  }
 }

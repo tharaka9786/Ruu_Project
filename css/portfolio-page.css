@@ -302,10 +302,33 @@
 
 @media (max-width: 768px) {
   .port-grid__inner { columns: 2; }
-  .port-hero__title { letter-spacing: 5px; }
-  .port-filter__btn { font-size: 0.65rem; padding: 0.6rem 0.8rem 0.7rem; }
+  .port-hero__content { left: 1.25rem; right: 1.25rem; }
+  .port-hero__title { letter-spacing: 5px; white-space: normal; }
+  .port-filter { padding-top: 1rem; top: 56px; }
+  .port-filter__inner {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 1rem;
+  }
+  .port-filter__inner::-webkit-scrollbar { display: none; }
+  .port-filter__btn { font-size: 0.65rem; padding: 0.6rem 0.8rem 0.7rem; flex: 0 0 auto; }
+  .port-lightbox__close {
+    top: 0.75rem;
+    right: 0.75rem;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 480px) {
   .port-grid__inner { columns: 1; }
+  .port-hero__title { letter-spacing: 3px; font-size: clamp(2rem, 8.5vw, 2.75rem); }
+  .port-videography { padding: 5rem 1rem; }
+  .port-videography__title { letter-spacing: 3px; }
 }

@@ -1059,6 +1059,11 @@
     padding: var(--space-2xl, 4rem) 0;
   }
 
+  .contact-details__inner,
+  .contact-ecosystem__inner {
+    padding: 0 1.25rem;
+  }
+
   .inquiry-form-row {
     grid-template-columns: 1fr;
   }
@@ -1076,9 +1081,36 @@
     margin-right: 0;
     margin-bottom: 0.5rem;
   }
+
+  .all-social-icons-list {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 480px) {
+  .contact-hero__title {
+    letter-spacing: 4px;
+    font-size: clamp(2.1rem, 8.5vw, 2.75rem);
+  }
+
+  .contact-details__inner,
+  .contact-ecosystem__inner {
+    padding: 0 1rem;
+  }
+
+  .action-card,
+  .email-capture-card,
+  .contact-info-card,
+  .portfolio-badge-card,
+  .all-social-icons-strip {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .btn-contact-action {
+    padding: 1rem 1.1rem;
+  }
+
   .newsletter-input-group {
     flex-direction: column;
   }
@@ -1088,7 +1120,7 @@
   }
 
   .contact-info-card__value {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     overflow-wrap: anywhere;
   }
 }

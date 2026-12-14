@@ -248,6 +248,7 @@
   }
   .blog-post__info {
     margin-left: 40px;
+    padding-right: 1rem;
   }
   .blog-hero__content {
     padding: 0 var(--space-lg);
@@ -256,6 +257,21 @@
     display: none; /* Hide index on small screens */
   }
   .blog-post {
-    height: 350px;
+    height: auto;
+    min-height: 350px;
+    padding: 2rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-hero__content {
+    padding: 0 1rem;
+  }
+  .blog-list::before,
+  .blog-post__node {
+    left: 14px;
+  }
+  .blog-post__info {
+    margin-left: 32px;
   }
 }

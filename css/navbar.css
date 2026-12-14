@@ -269,11 +269,29 @@
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.25rem;
+  }
+  .navbar.scrolled {
+    padding: 0.65rem 1.25rem;
+  }
   .navbar__links {
     display: none;
   }
   .hamburger {
     display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.85rem 1rem;
+  }
+  .navbar.scrolled {
+    padding: 0.6rem 1rem;
+  }
+  .navbar__logo img {
+    height: 44px;
   }
 }
 

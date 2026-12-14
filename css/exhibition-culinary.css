@@ -1135,3 +1135,15 @@
     height: 360px;
   }
 }
+
+@media (max-width: 480px) {
+  .culinary-hero__inner,
+  .culinary-gallery-section,
+  .culinary-stories-section,
+  .culinary-series-section,
+  .culinary-pillars-section,
+  .culinary-cta-bar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
