@@ -1076,6 +1076,15 @@
 }
 
 @media (max-width: 480px) {
+  .contact-hero__eyebrow {
+    letter-spacing: 3px;
+  }
+
+  .contact-hero__title {
+    letter-spacing: 3px;
+    font-size: clamp(2rem, 8.5vw, 2.75rem);
+  }
+
   .newsletter-input-group {
     flex-direction: column;
   }

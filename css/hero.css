@@ -159,4 +159,9 @@
   .hero__title {
     letter-spacing: 2px;
   }
+  .hero__subtitle {
+    font-size: 0.88rem;
+    letter-spacing: 2.5px;
+    margin-bottom: var(--space-lg);
+  }
 }

@@ -5,6 +5,11 @@ body {
   overflow-x: clip;
 }
 
+html.nav-open,
+body.nav-open {
+  overflow: hidden !important;
+}
+
 body {
   font-family: var(--ff-body);
   background-color: var(--clr-black);

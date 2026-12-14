@@ -301,8 +301,19 @@
 }
 
 @media (max-width: 768px) {
+  .port-hero {
+    height: 55vh;
+    min-height: 360px;
+  }
+  .port-hero__content {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
   .port-grid__inner { columns: 2; }
-  .port-hero__title { letter-spacing: 5px; }
+  .port-hero__title {
+    letter-spacing: 4px;
+    white-space: normal;
+  }
   .port-filter { padding-top: 1rem; top: 56px; }
   .port-filter__inner {
     flex-wrap: nowrap;
@@ -328,7 +339,10 @@
 
 @media (max-width: 480px) {
   .port-grid__inner { columns: 1; }
-  .port-hero__title { letter-spacing: 3px; }
+  .port-hero__title {
+    letter-spacing: 2.5px;
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
   .port-videography { padding: 4rem 1rem; }
   .port-videography__title { letter-spacing: 3px; }
 }

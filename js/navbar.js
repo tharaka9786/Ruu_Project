@@ -5,7 +5,7 @@ export function initNavbar() {
   const navbar = document.querySelector('.navbar');
   const hamburger = document.querySelector('.hamburger');
   const mobileOverlay = document.querySelector('.mobile-overlay');
-  const overlayLinks = document.querySelectorAll('.mobile-overlay a');
+  const rootEl = document.documentElement;
   const body = document.body;
 
   if (!navbar) return;
@@ -20,31 +20,91 @@ export function initNavbar() {
   };
 
   window.addEventListener('scroll', handleScroll, { passive: true });
-  // Initial check
   handleScroll();
 
-  if (hamburger && mobileOverlay) {
-    // Toggle mobile menu
-    hamburger.addEventListener('click', () => {
-      const isActive = hamburger.classList.contains('active');
-      hamburger.classList.toggle('active');
-      mobileOverlay.classList.toggle('active');
-      
-      // Lock/unlock body scroll
-      if (!isActive) {
-        body.style.overflow = 'hidden';
-      } else {
-        body.style.overflow = '';
-      }
-    });
+  if (!hamburger || !mobileOverlay) return;
 
-    // Close mobile menu on link click
-    overlayLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileOverlay.classList.remove('active');
-        body.style.overflow = '';
+  // Enhance .mobile-dropdown blocks so only main topics show initially
+  // and secondary topics expand inside a smooth dropdown accordion.
+  const dropdowns = mobileOverlay.querySelectorAll('.mobile-dropdown');
+  dropdowns.forEach((dropdown) => {
+    if (dropdown.querySelector('.mobile-dropdown__row')) return;
+    const mainLink = dropdown.querySelector(':scope > a');
+    const menu = dropdown.querySelector(':scope > .mobile-dropdown-menu');
+    if (!mainLink || !menu) return;
+
+    const row = document.createElement('div');
+    row.className = 'mobile-dropdown__row';
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'mobile-dropdown__toggle';
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.setAttribute('aria-label', `Toggle ${mainLink.textContent.trim()} submenu`);
+    toggleBtn.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+
+    dropdown.insertBefore(row, mainLink);
+    row.appendChild(mainLink);
+    row.appendChild(toggleBtn);
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dropdown.classList.contains('open');
+
+      dropdowns.forEach((other) => {
+        if (other !== dropdown) {
+          other.classList.remove('open');
+          const otherBtn = other.querySelector('.mobile-dropdown__toggle');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        }
       });
+
+      dropdown.classList.toggle('open', willOpen);
+      toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
-  }
+  });
+
+  const closeAllDropdowns = () => {
+    dropdowns.forEach((dropdown) => {
+      dropdown.classList.remove('open');
+      const btn = dropdown.querySelector('.mobile-dropdown__toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  const setMenuOpen = (isOpen) => {
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    mobileOverlay.classList.toggle('active', isOpen);
+    rootEl.classList.toggle('nav-open', isOpen);
+    body.classList.toggle('nav-open', isOpen);
+    if (!isOpen) {
+      closeAllDropdowns();
+    }
+  };
+
+  hamburger.addEventListener('click', () => {
+    setMenuOpen(!hamburger.classList.contains('active'));
+  });
+
+  // Close mobile menu when any navigation link is clicked
+  mobileOverlay.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      setMenuOpen(false);
+    });
+  });
+
+  // Close on Escape key or when switching back to desktop breakpoint
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileOverlay.classList.contains('active')) {
+      setMenuOpen(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && mobileOverlay.classList.contains('active')) {
+      setMenuOpen(false);
+    }
+  });
 }

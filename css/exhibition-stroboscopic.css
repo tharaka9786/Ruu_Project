@@ -1043,6 +1043,15 @@
 }
 
 @media (max-width: 768px) {
+  .strobe-hero__content {
+    padding: 2.5rem 1.25rem;
+    min-width: 0;
+  }
+  .strobe-hero__title {
+    font-size: clamp(1.85rem, 8.2vw, 2.75rem);
+    letter-spacing: 1px;
+    overflow-wrap: break-word;
+  }
   .strobe-ribbon-bar__inner {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1070,6 +1079,17 @@
 }
 
 @media (max-width: 480px) {
+  .strobe-hero__content {
+    padding: 2rem 1rem;
+  }
+  .strobe-hero__eyebrow {
+    letter-spacing: 2.5px;
+    flex-wrap: wrap;
+  }
+  .strobe-hero__title {
+    font-size: clamp(1.6rem, 8vw, 2.25rem);
+    letter-spacing: 0.5px;
+  }
   .strobe-hero__visual {
     min-height: 300px;
   }

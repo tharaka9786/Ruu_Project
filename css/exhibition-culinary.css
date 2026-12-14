@@ -1097,7 +1097,12 @@
   .culinary-plate--span-4,
   .culinary-plate--span-8,
   .culinary-plate--span-12 {
-    grid-column: span 12;
+    grid-column: auto;
+    min-width: 0;
+  }
+  .culinary-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
   .culinary-plate__img-box,
   .culinary-plate--span-8 .culinary-plate__img-box,
@@ -1107,6 +1112,18 @@
 }
 
 @media (max-width: 768px) {
+  .culinary-gallery-section,
+  .culinary-stories-section,
+  .culinary-series-section,
+  .culinary-pillars-section,
+  .culinary-cta-bar {
+    padding: 4rem 1.25rem;
+  }
+  .culinary-gallery-section__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
   .culinary-ribbon__inner {
     grid-template-columns: 1fr;
     gap: 1.25rem;
