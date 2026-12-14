@@ -273,42 +273,4 @@
     font-size: 1.1rem;
     color: var(--clr-gold);
   }
-
-  .srv-hero {
-    height: 55vh;
-    min-height: 360px;
-  }
-
-  .srv-hero__content {
-    left: 1.25rem;
-    right: 1.25rem;
-  }
-
-  .srv-hero__title {
-    letter-spacing: 4px;
-    font-size: clamp(2.1rem, 8vw, 3.25rem);
-  }
-
-  .srv-section {
-    padding-top: var(--space-2xl);
-  }
-
-  .srv-section:last-of-type {
-    padding-bottom: var(--space-2xl);
-  }
-}
-
-@media (max-width: 480px) {
-  .srv-hero__title {
-    letter-spacing: 2.5px;
-    font-size: clamp(1.85rem, 8.5vw, 2.5rem);
-  }
-
-  .srv-section {
-    padding-top: var(--space-xl);
-  }
-
-  .srv-section:last-of-type {
-    padding-bottom: var(--space-xl);
-  }
 }

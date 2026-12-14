@@ -66,19 +66,6 @@
   color: var(--clr-teal);
 }
 
-.navbar__links a.active {
-  color: var(--clr-gold);
-}
-
-.navbar__links a.active::after {
-  width: 100%;
-  background: var(--clr-gold);
-}
-
-.mobile-overlay a.active {
-  color: var(--clr-gold);
-}
-
 .dropdown {
   position: relative;
 }
@@ -179,7 +166,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 5.5rem 1.5rem 2.5rem;
+  padding: 5rem 1.5rem 2.5rem;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s;
@@ -191,10 +178,10 @@
 }
 
 .mobile-overlay a {
-  font-size: 1.75rem;
+  font-size: 2rem;
   color: var(--clr-cream);
   font-family: var(--ff-heading);
-  margin: 0.7rem 0;
+  margin: 1rem 0;
   transition: color 0.3s;
   text-decoration: none;
 }
@@ -272,38 +259,16 @@
 }
 
 .mobile-dropdown-menu a {
-  font-size: 1.15rem;
-  color: rgba(255, 236, 195, 0.65);
-  margin: 0.2rem 0;
+  font-size: 1.2rem;
+  color: rgba(255, 236, 195, 0.6);
+  margin: 0.25rem 0;
 }
 
 .mobile-dropdown-menu a:hover {
   color: var(--clr-teal);
 }
 
-@media (max-width: 1024px) {
-  .navbar {
-    padding: 1.1rem 1.5rem;
-  }
-  .navbar.scrolled {
-    padding: 0.7rem 1.5rem;
-  }
-  .navbar__links {
-    gap: 1.25rem;
-  }
-  .navbar__links a {
-    font-size: 0.75rem;
-    letter-spacing: 1.4px;
-  }
-}
-
 @media (max-width: 768px) {
-  .navbar {
-    padding: 1rem 1.25rem;
-  }
-  .navbar.scrolled {
-    padding: 0.65rem 1.25rem;
-  }
   .navbar__links {
     display: none;
   }
@@ -312,41 +277,16 @@
   }
 }
 
-@media (max-width: 480px) {
-  .navbar {
-    padding: 0.85rem 1rem;
-  }
-  .navbar.scrolled {
-    padding: 0.6rem 1rem;
-  }
-  .navbar__logo img {
-    height: 44px;
-  }
-  .mobile-overlay a {
-    font-size: 1.5rem;
-    margin: 0.55rem 0;
-  }
-  .mobile-dropdown__toggle {
-    width: 36px;
-    height: 36px;
-  }
-  .mobile-dropdown-menu a {
-    font-size: 1.05rem;
-    margin: 0.2rem 0;
-  }
-}
-
 @media (max-height: 640px) {
   .mobile-overlay {
     justify-content: flex-start;
-    padding-top: 4.5rem;
   }
   .mobile-overlay a {
-    font-size: 1.35rem;
-    margin: 0.45rem 0;
+    font-size: 1.5rem;
+    margin: 0.6rem 0;
   }
   .mobile-dropdown-menu a {
-    font-size: 1rem;
-    margin: 0.15rem 0;
+    font-size: 1.1rem;
+    margin: 0.2rem 0;
   }
 }

@@ -1050,36 +1050,13 @@
 
 @media (max-width: 768px) {
   .contact-hero {
-    height: auto;
-    min-height: 360px;
-    padding: 6.5rem 0 3.5rem;
-  }
-
-  .contact-hero__content {
-    padding: 0 1.25rem;
+    height: 52vh;
+    min-height: 380px;
   }
 
   .contact-details-section,
   .contact-ecosystem-section {
-    padding: var(--space-2xl, 3.5rem) 0;
-  }
-
-  .contact-details__inner,
-  .contact-ecosystem__inner {
-    padding: 0 1.25rem;
-  }
-
-  .contact-ecosystem__inner {
-    gap: 2.5rem;
-  }
-
-  .action-card,
-  .email-capture-card {
-    padding: 1.75rem 1.25rem;
-  }
-
-  .contact-info-card {
-    padding: 1.25rem 1.25rem;
+    padding: var(--space-2xl, 4rem) 0;
   }
 
   .inquiry-form-row {
@@ -1093,66 +1070,15 @@
   .all-social-icons-strip {
     flex-direction: column;
     text-align: center;
-    padding: 1.5rem 1.25rem;
   }
 
   .all-social-icons-strip__title {
     margin-right: 0;
-    margin-bottom: 0.25rem;
-  }
-
-  .all-social-icons-list {
-    justify-content: center;
+    margin-bottom: 0.5rem;
   }
 }
 
 @media (max-width: 480px) {
-  .contact-hero {
-    min-height: 330px;
-    padding: 5.75rem 0 3rem;
-  }
-
-  .contact-hero__content {
-    padding: 0 1rem;
-  }
-
-  .contact-hero__eyebrow {
-    letter-spacing: 3px;
-  }
-
-  .contact-hero__title {
-    letter-spacing: 3px;
-    font-size: clamp(2rem, 8.5vw, 2.75rem);
-  }
-
-  .contact-details__inner,
-  .contact-ecosystem__inner {
-    padding: 0 1rem;
-  }
-
-  .action-card,
-  .email-capture-card,
-  .contact-info-card,
-  .portfolio-badge-card,
-  .all-social-icons-strip {
-    padding: 1.35rem 1rem;
-  }
-
-  .btn-contact-action {
-    padding: 0.95rem 1rem;
-    gap: 0.75rem;
-  }
-
-  .btn-contact-action__left {
-    gap: 0.75rem;
-    min-width: 0;
-  }
-
-  .btn-contact-action__icon {
-    width: 36px;
-    height: 36px;
-  }
-
   .newsletter-input-group {
     flex-direction: column;
   }
@@ -1161,14 +1087,8 @@
     padding: 0.9rem 1.25rem;
   }
 
-  .inquiry-toggle-btn {
-    padding: 0.8rem 1rem;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-  }
-
   .contact-info-card__value {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     overflow-wrap: anywhere;
   }
 }

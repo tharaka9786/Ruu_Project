@@ -15,12 +15,6 @@
   background-attachment: fixed;
 }
 
-@media (max-width: 1024px) {
-  .exhibition__bg {
-    background-attachment: scroll;
-  }
-}
-
 .exhibition__overlay {
   position: absolute;
   inset: 0;
@@ -32,18 +26,6 @@
   z-index: 10;
   padding: var(--space-2xl) var(--space-2xl) var(--space-2xl);
   max-width: 650px;
-}
-
-@media (max-width: 768px) {
-  .exhibition__content {
-    padding: var(--space-xl) var(--space-md);
-  }
-}
-
-@media (max-width: 480px) {
-  .exhibition__content {
-    padding: var(--space-lg) 1rem;
-  }
 }
 
 .exhibition__label {

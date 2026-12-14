@@ -60,23 +60,3 @@ a:hover {
 .section-padding {
   padding: var(--space-3xl) 0;
 }
-
-@media (max-width: 768px) {
-  .container {
-    padding: 0 var(--space-md);
-  }
-
-  .section-padding {
-    padding: var(--space-2xl) 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding: 0 1rem;
-  }
-
-  .section-padding {
-    padding: var(--space-xl) 0;
-  }
-}

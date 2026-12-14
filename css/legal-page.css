@@ -385,21 +385,3 @@
   }
 }
 
-@media (max-width: 480px) {
-  .legal-hero {
-    padding: 6rem 1rem 2.5rem;
-  }
-
-  .legal-hero__title {
-    font-size: clamp(1.75rem, 7.5vw, 2.5rem);
-  }
-
-  .legal-content {
-    padding: 2rem 1rem 3rem;
-  }
-
-  .legal-contact-item__value {
-    overflow-wrap: anywhere;
-  }
-}
-

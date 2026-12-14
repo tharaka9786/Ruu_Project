@@ -1102,7 +1102,6 @@
   }
   .culinary-gallery-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
   }
   .culinary-plate__img-box,
   .culinary-plate--span-8 .culinary-plate__img-box,
@@ -1112,18 +1111,6 @@
 }
 
 @media (max-width: 768px) {
-  .culinary-gallery-section,
-  .culinary-stories-section,
-  .culinary-series-section,
-  .culinary-pillars-section,
-  .culinary-cta-bar {
-    padding: 4rem 1.25rem;
-  }
-  .culinary-gallery-section__header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
   .culinary-ribbon__inner {
     grid-template-columns: 1fr;
     gap: 1.25rem;
@@ -1146,27 +1133,5 @@
   }
   .culinary-study-card__img-wrap {
     height: 360px;
-  }
-}
-
-@media (max-width: 480px) {
-  .culinary-hero {
-    min-height: auto;
-    padding-top: 80px;
-  }
-  .culinary-hero__inner {
-    padding: 2rem 1rem 3.5rem;
-    gap: 2rem;
-  }
-  .culinary-hero__frame img {
-    height: 300px;
-  }
-  .culinary-study-card__img-wrap {
-    height: 280px;
-  }
-  .culinary-plate__img-box,
-  .culinary-plate--span-8 .culinary-plate__img-box,
-  .culinary-plate--span-12 .culinary-plate__img-box {
-    height: 260px;
   }
 }

@@ -869,25 +869,4 @@
     flex-direction: column;
     text-align: center;
   }
-  .hdr-lightbox {
-    padding: 1rem;
-  }
-  .hdr-lightbox__close {
-    top: 0.75rem;
-    right: 0.75rem;
-    min-width: 44px;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .thewatta-hero__visual {
-    min-height: 300px;
-  }
-  .heritage-ribbon-bar__inner {
-    grid-template-columns: 1fr;
-  }
 }

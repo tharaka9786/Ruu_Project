@@ -146,12 +146,5 @@
 @media (max-width: 768px) {
   .footer__inner {
     grid-template-columns: 1fr;
-    gap: var(--space-xl);
-  }
-}
-
-@media (max-width: 480px) {
-  .footer__social {
-    gap: var(--space-sm);
   }
 }
